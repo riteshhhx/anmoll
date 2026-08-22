@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anmol Sihag | Growth Marketing & Business Operations Portfolio</title>
+    <title>Anmol Sihag | Core 2.0 Light Dashboard Portfolio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -12,45 +12,30 @@
             theme: {
                 extend: {
                     colors: {
-                        keyvo: {
-                            base: '#f4f6f4',
-                            surface: '#ffffff',
-                            card: '#ffffff',
-                            dark: '#032b13',
-                            darkHover: '#063d1c',
-                            mint: '#b6f5c7',
-                            mintLight: '#e8fcef',
-                            mintDark: '#0a3d1c',
-                            forest: '#041d0d',
-                            border: '#e2e8f0'
+                        dash: {
+                            bg: '#F3F4F6',
+                            card: '#FFFFFF',
+                            sidebar: '#FAFAFB',
+                            border: 'rgba(0, 0, 0, 0.07)',
+                            dark: '#111315',
+                            text: '#475569',
+                            muted: '#64748B',
+                            mint: '#10B981',
+                            mintLight: '#ECFDF5',
+                            coral: '#FF7043',
+                            coralLight: '#FFF0EC',
+                            blue: '#2A85FF',
+                            blueLight: '#EFF6FF'
                         }
                     },
                     fontFamily: {
                         sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
                         mono: ['Fira Code', 'monospace']
                     },
-                    animation: {
-                        'pulse-glow': 'pulseGlow 3s infinite ease-in-out',
-                        'float': 'float 5s infinite ease-in-out',
-                        'shimmer': 'shimmer 2.5s infinite',
-                        'timeline-glow': 'timelineGlow 2s infinite ease-in-out'
-                    },
-                    keyframes: {
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
-                            '50%': { opacity: '1', transform: 'scale(1.03)' }
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-8px)' }
-                        },
-                        shimmer: {
-                            '100%': { transform: 'translateX(100%)' }
-                        },
-                        timelineGlow: {
-                            '0%, 100%': { boxShadow: '0 0 5px rgba(182, 245, 199, 0.4)' },
-                            '50%': { boxShadow: '0 0 18px rgba(3, 43, 19, 0.6)' }
-                        }
+                    boxShadow: {
+                        'dash': '0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 4px 12px -2px rgba(0, 0, 0, 0.02)',
+                        'dash-hover': '0 20px 40px -10px rgba(0, 0, 0, 0.08), 0 8px 16px -4px rgba(0, 0, 0, 0.03)',
+                        'pill': '0 4px 12px rgba(16, 185, 129, 0.15)'
                     }
                 }
             }
@@ -59,1577 +44,1302 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Chart.js for Visualizations -->
+    <!-- Chart.js Engine -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
+
     <style>
         body {
-            background-color: #f4f6f4;
-            color: #1e293b;
+            background-color: #EFEFEF;
+            color: #475569;
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
             background-image: 
-                radial-gradient(circle at 15% 15%, rgba(182, 245, 199, 0.35) 0%, transparent 45%),
-                radial-gradient(circle at 85% 75%, rgba(3, 43, 19, 0.05) 0%, transparent 50%),
-                linear-gradient(to right, rgba(3, 43, 19, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(3, 43, 19, 0.03) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-        }
-        
-        /* Keyvo Light Theme Glassmorphic & Modern Cards */
-        .keyvo-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 12px 35px -5px rgba(3, 43, 19, 0.05), 0 4px 8px -2px rgba(0, 0, 0, 0.02);
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+                radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 90% 70%, rgba(255, 112, 67, 0.03) 0%, transparent 45%),
+                linear-gradient(to right, rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.015) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
         }
 
-        .keyvo-card-glow:hover {
-            border-color: #032b13;
-            transform: translateY(-6px);
-            box-shadow: 0 24px 45px -10px rgba(3, 43, 19, 0.14), 0 0 20px rgba(182, 245, 199, 0.7);
+        /* Core 2.0 Light Card Container */
+        .dash-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 4px 12px -2px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Keyvo Dark High-Contrast Accent Card */
-        .keyvo-card-dark {
-            background: #032b13;
-            color: #ffffff;
-            border: 1px solid rgba(182, 245, 199, 0.25);
-            box-shadow: 0 25px 50px -12px rgba(3, 43, 19, 0.3);
+        .dash-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08), 0 8px 16px -4px rgba(0, 0, 0, 0.03);
+            border-color: rgba(16, 185, 129, 0.3);
         }
 
-        /* Custom Keyvo Mint Tag Highlight */
-        .keyvo-mint-tag {
-            background-color: #b6f5c7;
-            color: #032b13;
-            font-weight: 800;
-            letter-spacing: 0.05em;
+        /* Sidebar Navigation Active State */
+        .sidebar-link {
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background: #FFFFFF;
+            color: #111315;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            font-weight: 700;
+        }
+        .sidebar-link.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            height: 60%;
+            width: 3.5px;
+            background-color: #10B981;
+            border-radius: 0 4px 4px 0;
         }
 
-        /* Custom Scrollbar */
+        /* Tree view connector guide line */
+        .tree-line {
+            border-left: 1.5px dashed rgba(0, 0, 0, 0.12);
+        }
+
+        /* Scrollbar Styling */
         ::-webkit-scrollbar {
-            width: 7px;
+            width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #f4f6f4;
+            background: #EFEFEF;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
+            background: #CBD5E1;
+            border-radius: 3px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #032b13;
+            background: #10B981;
         }
 
-        /* Active Step Highlights */
-        .step-card {
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-        }
-        .step-card.active {
-            border-color: #032b13;
-            background: linear-gradient(135deg, #ffffff 0%, #e8fcef 100%);
-            box-shadow: 0 12px 30px -5px rgba(3, 43, 19, 0.14);
-        }
-
-        /* Scroll Reveal Effect Classes */
+        /* Scroll Reveal Effect */
         .reveal-item {
             opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal-item.revealed {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* Skill Bar Animation */
+        /* Skill Bar Fill */
         .skill-bar-inner {
             width: 0%;
             transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Custom Keyvo Slider Input */
+        /* Slider Range Control */
         input[type=range] {
             -webkit-appearance: none;
-            background: #e2e8f0;
-            border-radius: 8px;
+            background: #E2E8F0;
+            border-radius: 6px;
             height: 6px;
         }
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            height: 20px;
-            width: 20px;
+            height: 18px;
+            width: 18px;
             border-radius: 50%;
-            background: #032b13;
-            border: 2px solid #b6f5c7;
-            box-shadow: 0 0 10px rgba(3, 43, 19, 0.35);
+            background: #10B981;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
             cursor: pointer;
             transition: transform 0.15s ease;
         }
         input[type=range]::-webkit-slider-thumb:hover {
-            transform: scale(1.25);
+            transform: scale(1.2);
         }
 
-        .hero-tab-btn.active {
-            background-color: #032b13;
-            color: #ffffff;
-        }
-
+        /* Chart Tab Active State */
         .chart-tab-btn.active {
-            background-color: #032b13;
-            color: #ffffff;
+            background: #ECFDF5 !important;
+            border-color: #10B981 !important;
+            color: #065F46 !important;
+        }
+
+        /* Filter Tab Active State */
+        .project-filter.active {
+            background: #111315 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* Ambient Background Floating Blobs */
+        @keyframes ambientFloat {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(30px, -20px) scale(1.08); }
+        }
+        .ambient-blob {
+            animation: ambientFloat 12s ease-in-out infinite;
+        }
+
+        /* Scroll-triggered Pop-in spring bounce animation */
+        @keyframes popInBounce {
+            0% { opacity: 0; transform: scale(0.6) translateY(20px); }
+            70% { transform: scale(1.05) translateY(-4px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .pop-in-trigger {
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .pop-in-trigger.popped {
+            animation: popInBounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Animated SVG sparkline stroke drawing */
+        .animated-sparkline path {
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            transition: stroke-dashoffset 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animated-sparkline.drawn path {
+            stroke-dashoffset: 0;
         }
     </style>
 </head>
-<body class="selection:bg-[#b6f5c7] selection:text-[#032b13]">
+<body class="selection:bg-[#10B981] selection:text-white flex flex-col lg:flex-row min-h-screen relative">
 
-    <!-- Toast Notification -->
+    <!-- Top Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-[#10B981] via-[#2A85FF] to-[#FF7043] z-50 transition-all duration-150 w-0"></div>
+
+    <!-- Animated Ambient Background Layer -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="ambient-blob absolute top-[-10%] left-[-5%] w-[500px] h-[500px] rounded-full bg-[#10B981]/10 blur-[120px]"></div>
+        <div class="ambient-blob absolute top-[40%] right-[-10%] w-[600px] h-[600px] rounded-full bg-[#FF7043]/10 blur-[140px]" style="animation-delay: -4s;"></div>
+        <div class="ambient-blob absolute bottom-[-10%] left-[20%] w-[550px] h-[550px] rounded-full bg-[#2A85FF]/10 blur-[130px]" style="animation-delay: -8s;"></div>
+    </div>
+
+    <!-- Toast Notification Widget -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="keyvo-card border border-[#032b13]/20 text-slate-800 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
-            <div class="w-8 h-8 rounded-xl bg-[#b6f5c7] flex items-center justify-center text-[#032b13] text-sm">
+        <div class="dash-card border-l-4 border-l-[#10B981] px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-[#10B981]/15 flex items-center justify-center text-[#10B981] text-sm">
                 <i id="toast-icon" class="fa-solid fa-check"></i>
             </div>
             <div>
-                <p id="toast-title" class="text-xs font-bold text-[#032b13] font-mono">SYSTEM NOTICE</p>
-                <p id="toast-msg" class="text-xs text-slate-600 font-medium">Notification message</p>
+                <p id="toast-title" class="text-xs font-bold text-[#111315] font-mono">DASHBOARD_NOTICE</p>
+                <p id="toast-msg" class="text-xs text-slate-500 font-medium">Notification message</p>
             </div>
         </div>
     </div>
 
-    <!-- Navigation Header (Keyvo Clean Light Bar) -->
-    <header class="fixed top-0 left-0 w-full z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            
-            <!-- Brand Logo (Keyvo Style AS Icon) -->
-            <a href="#" class="flex items-center gap-3.5 group">
-                <div class="w-10 h-10 rounded-xl bg-[#032b13] flex items-center justify-center text-white font-extrabold text-sm tracking-widest shadow-md shadow-[#032b13]/20 group-hover:bg-[#063d1c] transition-colors">
-                    AS
-                </div>
-                <div>
-                    <div class="font-extrabold text-lg tracking-tight text-[#032b13] flex items-center gap-2">
-                        Anmol Sihag
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-mono font-bold bg-[#b6f5c7] text-[#032b13]">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#032b13] animate-ping mr-1"></span>
-                            AVAILABLE FOR ROLES
-                        </span>
+    <!-- Core 2.0 Sidebar Navigation Panel -->
+    <aside class="w-full lg:w-72 bg-[#FAFAFB] border-b lg:border-b-0 lg:border-r border-slate-200 lg:fixed lg:top-0 lg:left-0 lg:h-screen lg:overflow-y-auto z-40 flex-shrink-0 flex flex-col justify-between">
+        <div>
+            <!-- Sidebar Header / Logo -->
+            <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-[#111315] flex items-center justify-center text-white font-black text-sm tracking-widest shadow-md">
+                        AS
                     </div>
-                    <p class="text-[11px] text-slate-500 font-mono">Growth Marketing & Business Ops</p>
+                    <div>
+                        <span class="font-extrabold text-[#111315] text-base tracking-tight block leading-none">Anmol Sihag</span>
+                        <span class="text-[10px] font-mono text-[#10B981] font-bold">CORE 2.0 DASHBOARD</span>
+                    </div>
+                </a>
+                
+                <!-- Mobile Toggle Button -->
+                <button onclick="toggleMobileSidebar()" class="lg:hidden text-slate-700 p-2">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Quick Sidebar Search Bar -->
+            <div class="px-5 py-4 border-b border-slate-200 hidden lg:block">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" placeholder="Quick find metric or project..." 
+                        class="w-full bg-slate-100 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs font-mono text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#10B981] focus:bg-white transition-all"
+                        onkeydown="if(event.key==='Enter') executeAiPrompt(this.value)">
                 </div>
-            </a>
+            </div>
 
-            <!-- Desktop Nav Links -->
-            <nav class="hidden lg:flex items-center gap-7 text-xs font-mono font-semibold tracking-wide text-slate-700">
-                <a href="#overview" class="hover:text-[#032b13] transition-colors">// OVERVIEW</a>
-                <a href="#visualizations" class="hover:text-[#032b13] transition-colors">// METRICS</a>
-                <a href="#workflow" class="hover:text-[#032b13] transition-colors">// WORKFLOW</a>
-                <a href="#pipeline" class="hover:text-[#032b13] transition-colors">// PIPELINE</a>
-                <a href="#simulator" class="hover:text-[#032b13] transition-colors">// ROI ENGINE</a>
-                <a href="#projects" class="hover:text-[#032b13] transition-colors">// PROJECTS</a>
-                <a href="#experience" class="hover:text-[#032b13] transition-colors">// TIMELINE</a>
-                <a href="#skills" class="hover:text-[#032b13] transition-colors">// SKILLS</a>
+            <!-- Tree-View Navigation Links -->
+            <nav id="sidebar-menu" class="p-4 space-y-1 text-xs font-mono font-semibold hidden lg:block">
+                <div class="px-3 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Product Overview</div>
+                
+                <a href="#overview" onclick="setActiveNav(this)" class="sidebar-link active flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-chart-pie text-[#10B981] w-4 text-center"></i>
+                        <span>// OVERVIEW</span>
+                    </div>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#ECFDF5] text-[#065F46]">LIVE</span>
+                </a>
+
+                <!-- Nested Tree Structure -->
+                <div class="ml-4 pl-3 tree-line my-1 space-y-1">
+                    <a href="#visualizations" onclick="setActiveNav(this)" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-xl text-slate-500 hover:text-slate-900">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-xs text-slate-400"></i>
+                            <span>Metrics Engine</span>
+                        </div>
+                    </a>
+                    <a href="#workflow" onclick="setActiveNav(this)" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-xl text-slate-500 hover:text-slate-900">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-gears text-xs text-slate-400"></i>
+                            <span>3-Step Process</span>
+                        </div>
+                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#FFF0EC] text-[#C2410C]">3</span>
+                    </a>
+                    <a href="#pipeline" onclick="setActiveNav(this)" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-xl text-slate-500 hover:text-slate-900">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project text-xs text-slate-400"></i>
+                            <span>GTM Pipeline</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="px-3 pt-3 pb-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Analytics & Execution</div>
+
+                <a href="#simulator" onclick="setActiveNav(this)" class="sidebar-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-sliders text-[#2A85FF] w-4 text-center"></i>
+                        <span>// ROI ENGINE</span>
+                    </div>
+                </a>
+
+                <a href="#projects" onclick="setActiveNav(this)" class="sidebar-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-folder-open text-[#FF7043] w-4 text-center"></i>
+                        <span>// PROJECTS</span>
+                    </div>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700">4</span>
+                </a>
+
+                <a href="#experience" onclick="setActiveNav(this)" class="sidebar-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-timeline text-[#10B981] w-4 text-center"></i>
+                        <span>// TIMELINE</span>
+                    </div>
+                </a>
+
+                <a href="#skills" onclick="setActiveNav(this)" class="sidebar-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-square-poll-vertical text-[#2A85FF] w-4 text-center"></i>
+                        <span>// SKILLS</span>
+                    </div>
+                </a>
             </nav>
+        </div>
 
-            <!-- Action Buttons -->
-            <div class="hidden sm:flex items-center gap-3">
-                <button onclick="copyContactInfo()" class="bg-white border border-slate-300 hover:border-slate-400 text-slate-800 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold transition-all flex items-center gap-2">
-                    <i class="fa-regular fa-copy text-[#032b13]"></i>
+        <!-- Sidebar Footer Status Card -->
+        <div class="p-4 border-t border-slate-200 hidden lg:block">
+            <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+                <div class="relative flex items-center justify-center">
+                    <span class="w-3 h-3 rounded-full bg-[#10B981]"></span>
+                    <span class="absolute w-3 h-3 rounded-full bg-[#10B981] animate-ping opacity-75"></span>
+                </div>
+                <div class="overflow-hidden">
+                    <p class="text-[11px] font-bold text-[#111315] leading-tight truncate">Growth & Operations</p>
+                    <p class="text-[10px] text-slate-500 font-mono truncate">Available for Hire</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Dashboard Body Area -->
+    <main class="flex-1 lg:ml-72 min-w-0 pb-16">
+
+        <!-- Top Header Navigation Bar -->
+        <header class="hidden lg:flex items-center justify-between px-8 py-4 border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-30">
+            <div class="flex items-center gap-3 text-xs font-mono">
+                <span class="text-slate-400">CORE 2.0 DASHBOARD</span>
+                <span class="text-slate-300">/</span>
+                <span class="text-[#111315] font-bold">PRODUCT_OVERVIEW</span>
+            </div>
+
+            <div class="flex items-center gap-3 font-mono text-xs">
+                <button onclick="copyContactInfo()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all flex items-center gap-2 border border-slate-200">
+                    <i class="fa-regular fa-copy text-[#10B981]"></i>
                     <span>Copy Email</span>
                 </button>
-                <a href="#contact" class="bg-[#032b13] hover:bg-[#063d1c] text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-lg shadow-[#032b13]/20 transition-all font-mono flex items-center gap-2">
-                    <span>Book a Call</span>
+                <a href="#contact" class="px-4 py-2 rounded-xl bg-[#111315] hover:bg-slate-800 text-white font-bold transition-all flex items-center gap-2 shadow-sm">
+                    <span>Connect Now</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
             </div>
+        </header>
 
-            <!-- Mobile Menu Toggle -->
-            <button id="mobile-menu-btn" class="lg:hidden text-slate-700 hover:text-black p-2 text-xl" aria-label="Toggle Navigation">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </div>
-
-        <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden keyvo-card border-b border-slate-200 px-6 py-6 space-y-3 font-mono text-xs">
-            <a href="#overview" class="block text-slate-700 hover:text-[#032b13]">// OVERVIEW</a>
-            <a href="#visualizations" class="block text-slate-700 hover:text-[#032b13]">// METRICS & ANALYTICS</a>
-            <a href="#workflow" class="block text-slate-700 hover:text-[#032b13]">// WORKFLOW ENGINE</a>
-            <a href="#pipeline" class="block text-slate-700 hover:text-[#032b13]">// GTM PIPELINE</a>
-            <a href="#simulator" class="block text-slate-700 hover:text-[#032b13]">// ROI SIMULATOR</a>
-            <a href="#projects" class="block text-slate-700 hover:text-[#032b13]">// PROJECTS</a>
-            <a href="#experience" class="block text-slate-700 hover:text-[#032b13]">// TIMELINE</a>
-            <a href="#skills" class="block text-slate-700 hover:text-[#032b13]">// SKILLS</a>
-            <div class="pt-4 border-t border-slate-200 flex flex-col gap-3">
-                <button onclick="copyContactInfo()" class="w-full text-center border border-slate-300 text-slate-800 py-2.5 rounded-xl text-xs font-semibold">Copy Email Address</button>
-                <a href="#contact" class="w-full text-center bg-[#032b13] text-white font-bold py-2.5 rounded-xl text-xs">Book a Call</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section id="overview" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Announcement Banner Pill -->
-            <div class="flex justify-start mb-8 reveal-item">
-                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full keyvo-card border border-slate-200 text-xs font-mono shadow-sm hover:border-[#032b13] transition-all cursor-default">
-                    <span class="flex h-2.5 w-2.5 relative">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#032b13] opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#032b13]"></span>
-                    </span>
-                    <span class="font-bold text-[#032b13]">GROWTH MARKETING & BUSINESS OPERATIONS SYSTEM</span>
-                    <span class="text-slate-300">|</span>
-                    <span class="text-slate-600 hidden sm:inline">100+ Respondents Researched • 15+ AI Video Promos</span>
-                </div>
-            </div>
-
-            <!-- Hero Layout Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Hero Overview Section -->
+        <section id="overview" class="p-6 lg:p-8 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto space-y-8">
                 
-                <!-- Headline Column -->
-                <div class="lg:col-span-7 space-y-8 reveal-item">
-                    
-                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#032b13] leading-[1.08]">
-                        Architecting <br class="hidden sm:inline">
-                        <span class="inline-block relative px-3 py-1 rounded-2xl bg-[#b6f5c7] text-[#032b13] my-1 shadow-sm">
-                            data-driven growth
-                        </span> <br>
-                        & scaled operations.
-                    </h1>
-
-                    <p class="text-slate-600 text-base sm:text-xl font-normal leading-relaxed max-w-2xl">
-                        Combining AI video ad creation, targeted SEO, and vendor management with financial audit precision to evaluate risk, structure growth campaigns, and scale performance.
-                    </p>
-
-                    <!-- CTAs Group -->
-                    <div class="pt-2 flex flex-wrap items-center gap-4">
-                        <a href="#visualizations" class="bg-[#032b13] hover:bg-[#063d1c] text-white font-extrabold px-8 py-4 rounded-2xl text-xs sm:text-sm font-mono shadow-xl shadow-[#032b13]/25 transition-all flex items-center gap-3 group">
-                            <span>EXPLORE INTERACTIVE METRICS</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                        <a href="#projects" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 hover:border-slate-400 px-8 py-4 rounded-2xl text-xs sm:text-sm font-mono font-bold transition-all shadow-sm">
-                            EXPLORE LIVE PROJECTS
-                        </a>
-                    </div>
-
-                    <!-- Quick Credentials Strip -->
-                    <div class="pt-6 border-t border-slate-200/80 flex flex-wrap gap-x-8 gap-y-3 text-xs text-slate-600 font-mono">
-                        <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-graduation-cap text-[#032b13]"></i>
-                            <span class="font-semibold text-slate-800">LPU MBA (CGPA 7.0) & B.Com (7.2)</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-location-dot text-[#032b13]"></i>
-                            <span class="font-semibold text-slate-800">Punjab / Rajasthan, India</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-certificate text-[#032b13]"></i>
-                            <span class="font-semibold text-slate-800">5+ Marketing Certifications</span>
-                        </div>
+                <!-- Status Badge -->
+                <div class="reveal-item">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#10B981]/30 text-[#065F46] text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+                        <span class="font-bold">AI GROWTH MARKETING & BUSINESS OPERATIONS</span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-600">MBA Candidate • LPU</span>
                     </div>
                 </div>
 
-                <!-- Hero Interactive Dashboard Widget -->
-                <div class="lg:col-span-5 relative reveal-item">
-                    <div class="keyvo-card rounded-3xl p-6 sm:p-7 border border-slate-200 relative shadow-2xl bg-white">
-                        
-                        <!-- Header Bar inside Showcase Box -->
-                        <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-red-400 inline-block"></span>
-                                <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
-                                <span class="w-3 h-3 rounded-full bg-[#b6f5c7] inline-block"></span>
-                                <span class="text-xs font-mono font-bold text-[#032b13] ml-2">KEYVO_DASHBOARD_v3.0</span>
-                            </div>
-                            <span class="px-2.5 py-1 rounded text-[10px] font-mono font-extrabold bg-[#b6f5c7] text-[#032b13]">LIVE METRICS</span>
-                        </div>
+                <!-- Hero Headline Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <div class="lg:col-span-7 space-y-6 reveal-item">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-[#111315] tracking-tight leading-[1.15]">
+                            Architecting <br>
+                            <span class="text-[#10B981] inline-block">Data-Driven Growth</span> <br>
+                            & Scaled Operations.
+                        </h1>
 
-                        <!-- Profile Header Card -->
-                        <div class="flex items-center gap-4 bg-[#f4f6f4] p-4 rounded-2xl border border-slate-200/80 mb-4">
-                            <div class="w-16 h-16 rounded-2xl overflow-hidden border-2 border-[#b6f5c7] shadow-sm flex-shrink-0 bg-slate-200">
-                                <img src="https://placehold.co/300x300/032b13/ffffff?text=Anmol+Sihag" alt="Anmol Sihag" class="w-full h-full object-cover">
-                            </div>
-                            <div class="overflow-hidden">
-                                <div class="flex items-center gap-2">
-                                    <h3 class="text-base font-extrabold text-[#032b13] truncate">Anmol Sihag</h3>
-                                    <i class="fa-solid fa-circle-check text-[#032b13] text-xs"></i>
-                                </div>
-                                <p class="text-xs text-slate-600 font-mono truncate">MBA • Growth Marketing Specialist</p>
-                                <p class="text-[10px] font-mono text-emerald-700 font-bold mt-1">
-                                    <i class="fa-solid fa-bolt text-amber-500 mr-1"></i>Ready for Immediate Impact
-                                </p>
-                            </div>
-                        </div>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl">
+                            Combining AI video ad creation, targeted search SEO, vendor negotiations, and financial audit precision to calculate risk, structure campaigns, and scale performance.
+                        </p>
 
-                        <!-- Interactive Tab Viewers in Hero Showcase -->
-                        <div class="flex gap-2 mb-4">
-                            <button onclick="switchHeroTab('growth')" id="hero-tab-growth" class="hero-tab-btn active flex-1 py-2 text-center rounded-xl text-xs font-mono font-bold transition-all border border-slate-200">
-                                Growth Stats
-                            </button>
-                            <button onclick="switchHeroTab('audit')" id="hero-tab-audit" class="hero-tab-btn flex-1 py-2 text-center rounded-xl text-xs font-mono font-bold transition-all text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200">
-                                Operations & Audit
+                        <!-- AI Prompt Input Widget -->
+                        <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 max-w-lg">
+                            <div class="w-8 h-8 rounded-xl bg-[#ECFDF5] text-[#10B981] flex items-center justify-center text-xs flex-shrink-0">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <input type="text" id="ai-prompt-input" placeholder="Ask AI: 'Show Zynkly campaign results' or 'Skills'..." 
+                                class="bg-transparent border-none outline-none text-xs font-mono text-slate-800 placeholder-slate-400 w-full"
+                                onkeydown="if(event.key==='Enter') executeAiPrompt(this.value)">
+                            <button onclick="executeAiPrompt(document.getElementById('ai-prompt-input').value)" class="bg-[#111315] hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all flex-shrink-0">
+                                Ask AI
                             </button>
                         </div>
 
-                        <!-- Dynamic Tab Content 1: Growth -->
-                        <div id="hero-tab-growth-content" class="space-y-3">
-                            <div class="grid grid-cols-2 gap-3">
-                                <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl">
-                                    <span class="text-[10px] font-mono font-bold text-emerald-800 uppercase block">Engagement Lift</span>
-                                    <span class="text-2xl font-black text-[#032b13] font-mono">+20%</span>
-                                    <span class="text-[10px] text-slate-500 block mt-0.5">15+ AI Video Assets</span>
-                                </div>
-                                <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl">
-                                    <span class="text-[10px] font-mono font-bold text-emerald-800 uppercase block">Brand Reach</span>
-                                    <span class="text-2xl font-black text-[#032b13] font-mono">+25%</span>
-                                    <span class="text-[10px] text-slate-500 block mt-0.5">5+ Ad Campaigns</span>
-                                </div>
-                            </div>
-
-                            <!-- High Impact Keyvo Signature Card -->
-                            <div class="keyvo-card-dark rounded-2xl p-5 relative overflow-hidden">
-                                <span class="inline-block px-2.5 py-1 rounded text-[9px] font-mono font-extrabold keyvo-mint-tag uppercase mb-2">
-                                    ZYNKLY CAMPAIGN IMPACT
-                                </span>
-                                <div class="text-3xl font-extrabold text-white font-mono tracking-tight mb-1">
-                                    100+ Respondents
-                                </div>
-                                <p class="text-xs text-[#b6f5c7] font-medium">
-                                    Direct target market audience research executed
-                                </p>
-                            </div>
+                        <!-- AI Response Box -->
+                        <div id="ai-prompt-response" class="hidden p-4 rounded-2xl bg-white border border-[#10B981]/40 text-xs font-mono text-slate-700 max-w-lg shadow-md">
+                            <!-- Filled dynamically -->
                         </div>
 
-                        <!-- Dynamic Tab Content 2: Audit -->
-                        <div id="hero-tab-audit-content" class="space-y-3 hidden">
-                            <div class="grid grid-cols-2 gap-3">
-                                <div class="p-3.5 bg-slate-100 border border-slate-200 rounded-2xl">
-                                    <span class="text-[10px] font-mono font-bold text-slate-700 uppercase block">Statutory Audit</span>
-                                    <span class="text-2xl font-black text-[#032b13] font-mono">20+</span>
-                                    <span class="text-[10px] text-slate-500 block mt-0.5">Client Audit Files</span>
-                                </div>
-                                <div class="p-3.5 bg-slate-100 border border-slate-200 rounded-2xl">
-                                    <span class="text-[10px] font-mono font-bold text-slate-700 uppercase block">Reconciliations</span>
-                                    <span class="text-2xl font-black text-[#032b13] font-mono">50+</span>
-                                    <span class="text-[10px] text-slate-500 block mt-0.5">Excel Transactions</span>
-                                </div>
-                            </div>
-
-                            <div class="keyvo-card-dark rounded-2xl p-5 relative overflow-hidden">
-                                <span class="inline-block px-2.5 py-1 rounded text-[9px] font-mono font-extrabold keyvo-mint-tag uppercase mb-2">
-                                    CA DAVENDER GOYAL TRAINEESHIP
-                                </span>
-                                <div class="text-3xl font-extrabold text-white font-mono tracking-tight mb-1">
-                                    10+ Accounts
-                                </div>
-                                <p class="text-xs text-[#b6f5c7] font-medium">
-                                    GST & statutory compliance documentation completed
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Card Action Footer -->
-                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                            <a href="https://www.linkedin.com/in/anmol-sihag04" target="_blank" class="w-full text-center bg-[#b6f5c7] hover:bg-[#a3f0b7] text-[#032b13] font-mono text-xs font-extrabold py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2">
-                                <i class="fa-brands fa-linkedin"></i>
-                                <span>Connect on LinkedIn</span>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a href="#visualizations" class="bg-[#10B981] hover:bg-[#059669] text-white font-extrabold px-6 py-3.5 rounded-xl text-xs font-mono transition-all flex items-center gap-2 shadow-pill">
+                                <span>EXPLORE METRICS</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="#projects" class="bg-white hover:bg-slate-50 text-[#111315] px-6 py-3.5 rounded-xl text-xs font-mono font-bold border border-slate-200 transition-all shadow-sm">
+                                LIVE PROJECTS
                             </a>
                         </div>
-
                     </div>
-                </div>
 
-            </div>
-
-            <!-- Live Metric Counter Strip -->
-            <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                
-                <!-- Metric Card 1 -->
-                <div class="keyvo-card rounded-2xl p-6 border border-slate-200 keyvo-card-glow relative overflow-hidden reveal-item">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="w-8 h-8 rounded-xl bg-[#b6f5c7] text-[#032b13] flex items-center justify-center text-sm font-bold">
-                            <i class="fa-solid fa-chart-line"></i>
-                        </span>
-                        <span class="text-[10px] font-mono font-bold text-slate-400">ZYNKLY INTERNSHIP</span>
-                    </div>
-                    <div class="text-3xl sm:text-4xl font-extrabold text-[#032b13] font-mono tracking-tight mb-1">
-                        +<span class="counter-number" data-target="20">0</span>%
-                    </div>
-                    <p class="text-xs font-bold text-slate-800 mb-1">Engagement Lift</p>
-                    <p class="text-[11px] text-slate-500">Achieved across 15+ AI promotional videos</p>
-                </div>
-
-                <!-- Metric Card 2 -->
-                <div class="keyvo-card rounded-2xl p-6 border border-slate-200 keyvo-card-glow relative overflow-hidden reveal-item">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="w-8 h-8 rounded-xl bg-[#b6f5c7] text-[#032b13] flex items-center justify-center text-sm font-bold">
-                            <i class="fa-solid fa-bullhorn"></i>
-                        </span>
-                        <span class="text-[10px] font-mono font-bold text-slate-400">AD CAMPAIGNS</span>
-                    </div>
-                    <div class="text-3xl sm:text-4xl font-extrabold text-[#032b13] font-mono tracking-tight mb-1">
-                        +<span class="counter-number" data-target="25">0</span>%
-                    </div>
-                    <p class="text-xs font-bold text-slate-800 mb-1">Brand Reach Expansion</p>
-                    <p class="text-[11px] text-slate-500">Targeted digital campaign deployment</p>
-                </div>
-
-                <!-- Metric Card 3 -->
-                <div class="keyvo-card rounded-2xl p-6 border border-slate-200 keyvo-card-glow relative overflow-hidden reveal-item">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="w-8 h-8 rounded-xl bg-[#b6f5c7] text-[#032b13] flex items-center justify-center text-sm font-bold">
-                            <i class="fa-solid fa-boxes-packing"></i>
-                        </span>
-                        <span class="text-[10px] font-mono font-bold text-slate-400">BRAND THE ITEM</span>
-                    </div>
-                    <div class="text-3xl sm:text-4xl font-extrabold text-[#032b13] font-mono tracking-tight mb-1">
-                        <span class="counter-number" data-target="10">0</span>+
-                    </div>
-                    <p class="text-xs font-bold text-slate-800 mb-1">Suppliers Negotiated</p>
-                    <p class="text-[11px] text-slate-500">Local sourcing across 3 distribution channels</p>
-                </div>
-
-                <!-- Metric Card 4 -->
-                <div class="keyvo-card rounded-2xl p-6 border border-slate-200 keyvo-card-glow relative overflow-hidden reveal-item">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="w-8 h-8 rounded-xl bg-[#b6f5c7] text-[#032b13] flex items-center justify-center text-sm font-bold">
-                            <i class="fa-solid fa-file-invoice-dollar"></i>
-                        </span>
-                        <span class="text-[10px] font-mono font-bold text-slate-400">FINANCIAL AUDIT</span>
-                    </div>
-                    <div class="text-3xl sm:text-4xl font-extrabold text-[#032b13] font-mono tracking-tight mb-1">
-                        <span class="counter-number" data-target="50">0</span>+
-                    </div>
-                    <p class="text-xs font-bold text-slate-800 mb-1">Excel Reconciliations</p>
-                    <p class="text-[11px] text-slate-500">Statutory taxation & GST file preparation</p>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Interactive Analytics & Performance Data Visualizations Section -->
-    <section id="visualizations" class="py-20 bg-[#f4f6f4] border-t border-slate-200/80 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center max-w-3xl mx-auto mb-14 space-y-4 reveal-item">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md keyvo-mint-tag text-xs font-mono font-extrabold uppercase">
-                    <i class="fa-solid fa-chart-simple"></i>
-                    <span>QUANTIFIED PERFORMANCE ANALYTICS</span>
-                </div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#032b13] tracking-tight">
-                    Dynamic Campaign & Channel Visualizations
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    Interactive data dashboards modeling marketing trajectory, sourcing distribution channels, and SEO keyword coverage.
-                </p>
-            </div>
-
-            <!-- Visualization Control Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                <!-- Left Control Tabs -->
-                <div class="lg:col-span-4 space-y-3 reveal-item">
-                    <button onclick="switchChart('growth')" id="chart-tab-growth" class="chart-tab-btn active w-full p-5 text-left rounded-2xl keyvo-card border border-slate-200 transition-all group flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-mono font-bold uppercase text-emerald-800 block">01 • Campaign Dynamics</span>
-                            <h4 class="text-base font-bold text-[#032b13]">Zynkly AI Video Reach & Engagement</h4>
-                            <p class="text-xs text-slate-500 mt-1">4-week trajectory comparing AI content vs baseline reach.</p>
-                        </div>
-                        <i class="fa-solid fa-[#032b13] fa-chevron-right text-xs opacity-50 group-hover:translate-x-1 transition-transform"></i>
-                    </button>
-
-                    <button onclick="switchChart('sourcing')" id="chart-tab-sourcing" class="chart-tab-btn w-full p-5 text-left rounded-2xl keyvo-card border border-slate-200 transition-all group flex items-center justify-between bg-white text-slate-700">
-                        <div>
-                            <span class="text-[10px] font-mono font-bold uppercase text-slate-500 block">02 • Vendor Distribution</span>
-                            <h4 class="text-base font-bold text-[#032b13]">Brand the Item Supplier Channels</h4>
-                            <p class="text-xs text-slate-500 mt-1">Allocation across 10+ local vendors and 3 sales streams.</p>
-                        </div>
-                        <i class="fa-solid fa-[#032b13] fa-chevron-right text-xs opacity-50 group-hover:translate-x-1 transition-transform"></i>
-                    </button>
-
-                    <button onclick="switchChart('seo')" id="chart-tab-seo" class="chart-tab-btn w-full p-5 text-left rounded-2xl keyvo-card border border-slate-200 transition-all group flex items-center justify-between bg-white text-slate-700">
-                        <div>
-                            <span class="text-[10px] font-mono font-bold uppercase text-slate-500 block">03 • SEO Search Intent</span>
-                            <h4 class="text-base font-bold text-[#032b13]">50+ Keyword Cluster Density</h4>
-                            <p class="text-xs text-slate-500 mt-1">Search volume distribution across informational & commercial terms.</p>
-                        </div>
-                        <i class="fa-solid fa-[#032b13] fa-chevron-right text-xs opacity-50 group-hover:translate-x-1 transition-transform"></i>
-                    </button>
-                </div>
-
-                <!-- Right Visual Canvas Display -->
-                <div class="lg:col-span-8 reveal-item">
-                    <div class="keyvo-card rounded-3xl p-6 sm:p-8 border border-slate-200 relative shadow-xl bg-white">
-                        <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-[#032b13]"></span>
-                                <span class="font-mono text-xs font-bold text-[#032b13]" id="chart-title-text">ZYNKLY_CAMPAIGN_TRAJECTORY.DAT</span>
+                    <!-- Right Hero Showcase Widget -->
+                    <div class="lg:col-span-5 reveal-item">
+                        <div class="dash-card p-6 relative bg-white space-y-5">
+                            
+                            <!-- Card Header Bar -->
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></span>
+                                    <span class="text-xs font-mono text-slate-500 font-bold ml-2">ANMOL_PROFILE.CORE</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#065F46]">VERIFIED</span>
                             </div>
-                            <span class="text-xs font-mono font-bold bg-[#b6f5c7] text-[#032b13] px-2.5 py-1 rounded-md">LIVE CHART VIEW</span>
+
+                            <!-- Profile Header -->
+                            <div class="flex items-center gap-4 p-3.5 bg-slate-50 rounded-2xl border border-slate-100">
+                                <div class="w-14 h-14 rounded-2xl overflow-hidden border-2 border-[#10B981] flex-shrink-0 bg-slate-200">
+                                    <img src="https://placehold.co/300x300/10b981/ffffff?text=Anmol+Sihag" alt="Anmol Sihag" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-extrabold text-[#111315]">Anmol Sihag</h3>
+                                    <p class="text-xs font-mono text-slate-500">MBA • Growth Marketer</p>
+                                    <p class="text-[10px] font-mono text-[#10B981] font-bold mt-1">
+                                        <i class="fa-solid fa-circle-check mr-1"></i>Available for Full-time / Projects
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Stat Highlight Blocks with Sparkline Trends -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3.5 bg-[#ECFDF5] border border-[#10B981]/20 rounded-2xl pop-in-trigger">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-[10px] font-mono font-bold text-[#065F46] uppercase">Engagement</span>
+                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#10B981] text-white">↑ 20.0%</span>
+                                    </div>
+                                    <span class="text-2xl font-black text-[#111315] font-mono">+20%</span>
+                                    <!-- Embedded Mini Sparkline SVG -->
+                                    <svg class="w-full h-6 mt-1 animated-sparkline" viewBox="0 0 100 25" fill="none">
+                                        <path d="M0 20 L25 18 L50 12 L75 8 L100 2" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+
+                                <div class="p-3.5 bg-[#FFF0EC] border border-[#FF7043]/20 rounded-2xl pop-in-trigger">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-[10px] font-mono font-bold text-[#C2410C] uppercase">Brand Reach</span>
+                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#FF7043] text-white">↑ 25.0%</span>
+                                    </div>
+                                    <span class="text-2xl font-black text-[#111315] font-mono">+25%</span>
+                                    <!-- Embedded Mini Sparkline SVG -->
+                                    <svg class="w-full h-6 mt-1 animated-sparkline" viewBox="0 0 100 25" fill="none">
+                                        <path d="M0 22 L25 19 L50 14 L75 6 L100 3" stroke="#FF7043" stroke-width="2.5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Action Footer -->
+                            <a href="https://www.linkedin.com/in/anmol-sihag04" target="_blank" class="w-full bg-[#111315] hover:bg-slate-800 text-white font-mono text-xs font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fa-brands fa-linkedin text-[#10B981]"></i>
+                                <span>LinkedIn Profile</span>
+                            </a>
+
                         </div>
-
-                        <!-- Canvas Container -->
-                        <div class="relative w-full h-[320px] sm:h-[380px]">
-                            <canvas id="performanceChart"></canvas>
-                        </div>
-
-                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
-                            <span id="chart-footnote"><i class="fa-solid fa-circle-info text-[#032b13] mr-1"></i> Data based on Zynkly 15+ AI video promotional drive metrics.</span>
-                            <span class="text-[#032b13] font-bold">Chart.js Engine</span>
-                        </div>
                     </div>
+
                 </div>
 
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Visual Sourcing & Distribution Pipeline Diagram Section -->
-    <section id="pipeline" class="py-20 bg-[#eff4f0] border-y border-slate-200/80 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal-item">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md keyvo-mint-tag text-xs font-mono font-extrabold uppercase">
-                    <i class="fa-solid fa-diagram-project"></i>
-                    <span>OPERATIONAL FLOWCHART</span>
-                </div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#032b13] tracking-tight">
-                    Go-To-Market & Supply Chain Pipeline
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    Visual step-by-step roadmap implemented during the "Brand the Item" live commercial venture.
-                </p>
-            </div>
-
-            <!-- Flowchart Steps Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative reveal-item">
-                
-                <!-- Connector Line for Desktop -->
-                <div class="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-slate-300 -translate-y-6 z-0"></div>
-
-                <!-- Pipeline Node 1 -->
-                <div class="keyvo-card p-6 rounded-2xl border border-slate-200 relative z-10 keyvo-card-glow group">
-                    <div class="w-12 h-12 rounded-xl bg-[#032b13] text-[#b6f5c7] flex items-center justify-center font-bold text-lg mb-4 shadow-md font-mono">
-                        01
-                    </div>
-                    <span class="text-[10px] font-mono text-slate-400 uppercase block font-bold">Phase 1</span>
-                    <h3 class="text-base font-bold text-[#032b13] mb-2">Vendor Sourcing</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-4">Identified and negotiated terms with 10+ local Rajasthan manufacturers.</p>
-                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-emerald-800 font-semibold">
-                        <span>10+ Suppliers</span>
-                        <i class="fa-solid fa-check text-[#032b13]"></i>
-                    </div>
-                </div>
-
-                <!-- Pipeline Node 2 -->
-                <div class="keyvo-card p-6 rounded-2xl border border-slate-200 relative z-10 keyvo-card-glow group">
-                    <div class="w-12 h-12 rounded-xl bg-[#b6f5c7] text-[#032b13] flex items-center justify-center font-bold text-lg mb-4 shadow-md font-mono">
-                        02
-                    </div>
-                    <span class="text-[10px] font-mono text-slate-400 uppercase block font-bold">Phase 2</span>
-                    <h3 class="text-base font-bold text-[#032b13] mb-2">Quality & Audit</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-4">Conducted cost analysis, unit economics, and inventory verification.</p>
-                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-emerald-800 font-semibold">
-                        <span>Unit Economics</span>
-                        <i class="fa-solid fa-check text-[#032b13]"></i>
-                    </div>
-                </div>
-
-                <!-- Pipeline Node 3 -->
-                <div class="keyvo-card p-6 rounded-2xl border border-slate-200 relative z-10 keyvo-card-glow group">
-                    <div class="w-12 h-12 rounded-xl bg-[#032b13] text-[#b6f5c7] flex items-center justify-center font-bold text-lg mb-4 shadow-md font-mono">
-                        03
-                    </div>
-                    <span class="text-[10px] font-mono text-slate-400 uppercase block font-bold">Phase 3</span>
-                    <h3 class="text-base font-bold text-[#032b13] mb-2">Branding & GTM</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-4">Unified isolated items under a new commercial product line identity.</p>
-                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-emerald-800 font-semibold">
-                        <span>Brand Identity</span>
-                        <i class="fa-solid fa-check text-[#032b13]"></i>
-                    </div>
-                </div>
-
-                <!-- Pipeline Node 4 -->
-                <div class="keyvo-card p-6 rounded-2xl border border-slate-200 relative z-10 keyvo-card-glow group">
-                    <div class="w-12 h-12 rounded-xl bg-[#b6f5c7] text-[#032b13] flex items-center justify-center font-bold text-lg mb-4 shadow-md font-mono">
-                        04
-                    </div>
-                    <span class="text-[10px] font-mono text-slate-400 uppercase block font-bold">Phase 4</span>
-                    <h3 class="text-base font-bold text-[#032b13] mb-2">Multi-Channel Sales</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-4">Executed retail distribution across 3 distinct offline and online sales streams.</p>
-                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-emerald-800 font-semibold">
-                        <span>3 Sales Streams</span>
-                        <i class="fa-solid fa-check text-[#032b13]"></i>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Workflow Engine Section (Light Keyvo Card System) -->
-    <section id="workflow" class="py-20 relative bg-[#f4f6f4]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal-item">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md keyvo-mint-tag text-xs font-mono font-extrabold uppercase">
-                    <span>KEYVO OPERATIONAL SYSTEM</span>
-                </div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#032b13] tracking-tight">
-                    3-Step Framework for Scalable Execution
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    Click through each stage to examine how market research, AI video production, and financial auditing converge into measurable growth.
-                </p>
-            </div>
-
-            <!-- Step Navigator Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <!-- Step 1 -->
-                <div onclick="selectStep(1)" id="step-card-1" class="step-card active cursor-pointer p-8 rounded-2xl relative overflow-hidden group reveal-item">
-                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <span class="text-7xl font-extrabold font-mono text-[#032b13]">01</span>
-                    </div>
-                    <div class="w-12 h-12 rounded-xl bg-[#b6f5c7] flex items-center justify-center text-[#032b13] text-xl font-bold mb-6">
-                        <i class="fa-solid fa-magnifying-glass-chart"></i>
-                    </div>
-                    <span class="text-[11px] font-mono text-[#032b13] font-bold uppercase tracking-wider block mb-2">Step 1 • Sourcing & Research</span>
-                    <h3 class="text-xl font-bold text-[#032b13] mb-3">Audience Insights & Sourcing</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                        Conducted direct field research across 100+ respondents and managed negotiations with 10+ regional suppliers to establish brand foundations.
-                    </p>
-                    <ul class="space-y-2 text-xs text-slate-700 font-mono">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#032b13]"></i> Customer preference modeling</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#032b13]"></i> Keyword research across 50+ clusters</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#032b13]"></i> Multi-channel vendor mapping</li>
-                    </ul>
-                </div>
-
-                <!-- Step 2 -->
-                <div onclick="selectStep(2)" id="step-card-2" class="step-card cursor-pointer p-8 rounded-2xl relative overflow-hidden group reveal-item">
-                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <span class="text-7xl font-extrabold font-mono text-[#032b13]">02</span>
-                    </div>
-                    <div class="w-12 h-12 rounded-xl bg-[#b6f5c7] flex items-center justify-center text-[#032b13] text-xl font-bold mb-6">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </div>
-                    <span class="text-[11px] font-mono text-[#032b13] font-bold uppercase tracking-wider block mb-2">Step 2 • Content Engine</span>
-                    <h3 class="text-xl font-bold text-[#032b13] mb-3">AI Video & Ad Deployment</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                        Crafted 15+ AI promotional videos for Zynkly Pvt. Ltd. and 30+ visual creatives with 4-week multi-platform social media calendars.
-                    </p>
-                    <ul class="space-y-2 text-xs text-slate-700 font-mono">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#032b13]"></i> 15+ AI promos (+20% engagement)</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#032b13]"></i> 5+ targeted ad campaign launches</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#032b13]"></i> Canva multi-platform graphics</li>
-                    </ul>
-                </div>
-
-                <!-- Step 3 -->
-                <div onclick="selectStep(3)" id="step-card-3" class="step-card cursor-pointer p-8 rounded-2xl relative overflow-hidden group reveal-item">
-                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <span class="text-7xl font-extrabold font-mono text-[#032b13]">03</span>
-                    </div>
-                    <div class="w-12 h-12 rounded-xl bg-[#b6f5c7] flex items-center justify-center text-[#032b13] text-xl font-bold mb-6">
-                        <i class="fa-solid fa-calculator"></i>
-                    </div>
-                    <span class="text-[11px] font-mono text-[#032b13] font-bold uppercase tracking-wider block mb-2">Step 3 • Audited Growth</span>
-                    <h3 class="text-xl font-bold text-[#032b13] mb-3">Reconciliation & Financial Audit</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                        Backed digital growth with practical GST compliance, auditing 20+ statutory client files and reconciling 50+ financial Excel transactions.
-                    </p>
-                    <ul class="space-y-2 text-xs text-slate-700 font-mono">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#032b13]"></i> 20+ Statutory audit files prepped</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#032b13]"></i> 50+ MS Excel transaction reconciliations</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#032b13]"></i> GST documentation for 10+ accounts</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <!-- Terminal Output Window (Keyvo Signature Dark Component) -->
-            <div class="mt-10 keyvo-card-dark rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl reveal-item">
-                <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-red-400 inline-block"></span>
-                        <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
-                        <span class="w-3 h-3 rounded-full bg-[#b6f5c7] inline-block"></span>
-                        <span class="ml-2 font-mono text-xs text-slate-300" id="terminal-step-title">KEYVO_ENGINE_LOG.STEP_01</span>
-                    </div>
-                    <span class="text-xs font-mono text-[#b6f5c7] font-bold" id="terminal-badge">LIVE EXECUTION FEED</span>
-                </div>
-
-                <div id="terminal-content" class="font-mono text-xs sm:text-sm space-y-3 text-slate-200">
-                    <!-- Javascript populates text -->
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ROI & Campaign Performance Simulator -->
-    <section id="simulator" class="py-20 relative bg-[#eff4f0] border-t border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <div class="lg:col-span-5 space-y-6 reveal-item">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md keyvo-mint-tag text-xs font-mono font-extrabold uppercase">
-                        <i class="fa-solid fa-sliders"></i>
-                        <span>PERFORMANCE SIMULATOR</span>
-                    </div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#032b13] tracking-tight">
-                        Simulate Campaign Metrics
-                    </h2>
-                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                        Adjust campaign parameters below to model how Anmol's AI video content strategy and channel distribution expand campaign reach and boost conversion return.
-                    </p>
+                <!-- Top Metric Cards Strip -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
                     
-                    <div class="space-y-4 pt-2">
-                        <div class="p-4 rounded-2xl keyvo-card border border-slate-200 flex items-start gap-3">
-                            <i class="fa-solid fa-video text-[#032b13] text-lg mt-0.5"></i>
-                            <div>
-                                <h4 class="text-sm font-bold text-[#032b13]">AI Video Multiplier</h4>
-                                <p class="text-xs text-slate-500">Proven 20% engagement boost recorded during Zynkly internship campaign.</p>
-                            </div>
+                    <div class="dash-card p-5 dash-card-hover reveal-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <i class="fa-solid fa-chart-line text-[#10B981] text-lg"></i>
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-[#ECFDF5] text-[#065F46]">↑ 20.0%</span>
                         </div>
-                        <div class="p-4 rounded-2xl keyvo-card border border-slate-200 flex items-start gap-3">
-                            <i class="fa-solid fa-bullseye text-[#032b13] text-lg mt-0.5"></i>
+                        <div class="text-3xl font-black text-[#111315] font-mono mb-0.5">
+                            +<span class="counter-number" data-target="20">0</span>%
+                        </div>
+                        <p class="text-xs font-bold text-slate-800">Engagement Boost</p>
+                        <p class="text-[10px] text-slate-500 mt-1">15+ AI promotional videos</p>
+                    </div>
+
+                    <div class="dash-card p-5 dash-card-hover reveal-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <i class="fa-solid fa-bullhorn text-[#FF7043] text-lg"></i>
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-[#FFF0EC] text-[#C2410C]">↑ 25.0%</span>
+                        </div>
+                        <div class="text-3xl font-black text-[#111315] font-mono mb-0.5">
+                            +<span class="counter-number" data-target="25">0</span>%
+                        </div>
+                        <p class="text-xs font-bold text-slate-800">Brand Reach Growth</p>
+                        <p class="text-[10px] text-slate-500 mt-1">5+ targeted digital ad campaigns</p>
+                    </div>
+
+                    <div class="dash-card p-5 dash-card-hover reveal-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <i class="fa-solid fa-boxes-packing text-[#2A85FF] text-lg"></i>
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-[#EFF6FF] text-[#1E40AF]">SOURCING</span>
+                        </div>
+                        <div class="text-3xl font-black text-[#111315] font-mono mb-0.5">
+                            <span class="counter-number" data-target="10">0</span>+
+                        </div>
+                        <p class="text-xs font-bold text-slate-800">Local Vendors</p>
+                        <p class="text-[10px] text-slate-500 mt-1">Brand the Item venture</p>
+                    </div>
+
+                    <div class="dash-card p-5 dash-card-hover reveal-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <i class="fa-solid fa-file-invoice text-[#10B981] text-lg"></i>
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-[#ECFDF5] text-[#065F46]">AUDIT</span>
+                        </div>
+                        <div class="text-3xl font-black text-[#111315] font-mono mb-0.5">
+                            <span class="counter-number" data-target="50">0</span>+
+                        </div>
+                        <p class="text-xs font-bold text-slate-800">Financial Reconciliations</p>
+                        <p class="text-[10px] text-slate-500 mt-1">Excel statutory accounting</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Performance Metrics & Visualizations Section -->
+        <section id="visualizations" class="p-6 lg:p-8 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto space-y-8">
+                
+                <div class="reveal-item">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#065F46] uppercase">VISUAL ANALYTICS</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111315] mt-2 tracking-tight">
+                        Interactive Campaign Performance Charts
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500">
+                        Dynamic chart dashboards showcasing campaign trajectories, vendor allocation channels, and SEO keyword densities.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- Left Tab Buttons -->
+                    <div class="lg:col-span-4 space-y-3 reveal-item">
+                        <button onclick="switchChart('growth')" id="chart-tab-growth" class="chart-tab-btn active w-full p-4 text-left rounded-2xl dash-card transition-all flex items-center justify-between">
                             <div>
-                                <h4 class="text-sm font-bold text-[#032b13]">Targeted SEO Clustering</h4>
-                                <p class="text-xs text-slate-500">50+ targeted keyword sheets drive organic high-intent traffic.</p>
+                                <span class="text-[10px] font-mono text-[#10B981] font-bold block">01 • CAMPAIGN TRAJECTORY</span>
+                                <h4 class="text-sm font-bold text-[#111315]">Zynkly AI Video Reach & Lift</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Weekly performance trends.</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-xs text-[#10B981]"></i>
+                        </button>
+
+                        <button onclick="switchChart('sourcing')" id="chart-tab-sourcing" class="chart-tab-btn w-full p-4 text-left rounded-2xl dash-card transition-all flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] font-mono text-slate-400 font-bold block">02 • VENDOR CHANNELS</span>
+                                <h4 class="text-sm font-bold text-[#111315]">Brand the Item Suppliers</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Distribution stream share.</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                        </button>
+
+                        <button onclick="switchChart('seo')" id="chart-tab-seo" class="chart-tab-btn w-full p-4 text-left rounded-2xl dash-card transition-all flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] font-mono text-slate-400 font-bold block">03 • SEO INTENT DENSITY</span>
+                                <h4 class="text-sm font-bold text-[#111315]">50+ Keyword Cluster Density</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Search query breakdown.</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                        </button>
+                    </div>
+
+                    <!-- Right Chart Canvas Container -->
+                    <div class="lg:col-span-8 reveal-item">
+                        <div class="dash-card rounded-2xl p-6 bg-white">
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+                                <span class="font-mono text-xs font-bold text-[#111315]" id="chart-title-text">ZYNKLY_CAMPAIGN_TRAJECTORY.DAT</span>
+                                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#ECFDF5] text-[#065F46]">LIVE ENGINE</span>
+                            </div>
+
+                            <div class="relative w-full h-[300px] sm:h-[340px]">
+                                <canvas id="performanceChart"></canvas>
+                            </div>
+
+                            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+                                <span id="chart-footnote"><i class="fa-solid fa-circle-info text-[#10B981] mr-1"></i> Chart.js Light Dashboard Engine</span>
                             </div>
                         </div>
                     </div>
+
                 </div>
 
-                <!-- Calculator Container Card -->
-                <div class="lg:col-span-7 reveal-item">
-                    <div class="keyvo-card rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xl relative">
-                        <h3 class="text-lg font-bold text-[#032b13] mb-6 flex items-center justify-between">
-                            <span>Campaign ROI Calculator</span>
-                            <span class="text-xs font-mono text-[#032b13] bg-[#b6f5c7] px-2.5 py-1 rounded-md font-bold">Keyvo Engine v3.0</span>
-                        </h3>
+            </div>
+        </section>
 
-                        <!-- Controls -->
-                        <div class="space-y-6">
-                            <!-- Slider 1: Monthly Ad Spend -->
-                            <div>
-                                <div class="flex justify-between text-xs font-mono mb-2">
-                                    <span class="text-slate-700 font-semibold">Monthly Campaign Spend</span>
-                                    <span class="text-[#032b13] font-extrabold" id="budget-val">₹25,000</span>
-                                </div>
-                                <input type="range" id="budget-slider" min="5000" max="100000" step="5000" value="25000" 
-                                    class="w-full cursor-pointer"
-                                    oninput="updateSimulator()">
-                            </div>
+        <!-- Workflow Framework Section -->
+        <section id="workflow" class="p-6 lg:p-8 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto space-y-8">
+                
+                <div class="reveal-item">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#FFF0EC] text-[#C2410C] uppercase">SYSTEM FRAMEWORK</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111315] mt-2 tracking-tight">
+                        3-Step Growth & Execution Framework
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500">
+                        Select each phase below to inspect how research, content generation, and financial auditing converge.
+                    </p>
+                </div>
 
-                            <!-- Slider 2: AI Video Assets Created -->
-                            <div>
-                                <div class="flex justify-between text-xs font-mono mb-2">
-                                    <span class="text-slate-700 font-semibold">AI Video Assets Generated</span>
-                                    <span class="text-[#032b13] font-extrabold" id="videos-val">15 Videos</span>
-                                </div>
-                                <input type="range" id="videos-slider" min="5" max="50" step="1" value="15" 
-                                    class="w-full cursor-pointer"
-                                    oninput="updateSimulator()">
-                            </div>
-
-                            <!-- Slider 3: Target Platforms -->
-                            <div>
-                                <div class="flex justify-between text-xs font-mono mb-2">
-                                    <span class="text-slate-700 font-semibold">Distribution Channels</span>
-                                    <span class="text-[#032b13] font-extrabold" id="channels-val">3 Channels</span>
-                                </div>
-                                <input type="range" id="channels-slider" min="1" max="5" step="1" value="3" 
-                                    class="w-full cursor-pointer"
-                                    oninput="updateSimulator()">
-                            </div>
+                <!-- Step Navigator Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    
+                    <div onclick="selectStep(1)" id="step-card-1" class="dash-card p-6 cursor-pointer transition-all hover:border-[#10B981] reveal-item">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-[#ECFDF5] text-[#10B981] flex items-center justify-center font-bold text-base">01</span>
+                            <i class="fa-solid fa-magnifying-glass-chart text-[#10B981]"></i>
                         </div>
+                        <span class="text-[10px] font-mono text-[#10B981] font-bold block mb-1">Step 1 • Research</span>
+                        <h3 class="text-base font-bold text-[#111315] mb-2">Audience & Sourcing</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Field research across 100+ respondents and term negotiations with 10+ Rajasthan suppliers.
+                        </p>
+                    </div>
 
-                        <!-- Computed Metrics Display -->
-                        <div class="mt-8 pt-6 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-3 gap-4">
-                            <div class="p-4 rounded-xl bg-[#f4f6f4] border border-slate-200 text-center">
-                                <span class="text-[11px] font-mono text-slate-500 block mb-1">Est. Ad Reach</span>
-                                <span class="text-xl sm:text-2xl font-extrabold text-[#032b13] font-mono" id="calc-reach">62,500</span>
-                                <span class="text-[10px] text-emerald-700 font-bold block mt-1"><i class="fa-solid fa-arrow-up"></i> +25% Reach Lift</span>
-                            </div>
-
-                            <div class="p-4 rounded-xl bg-[#f4f6f4] border border-slate-200 text-center">
-                                <span class="text-[11px] font-mono text-slate-500 block mb-1">Est. Engagements</span>
-                                <span class="text-xl sm:text-2xl font-extrabold text-[#032b13] font-mono" id="calc-engagement">12,500</span>
-                                <span class="text-[10px] text-emerald-700 font-bold block mt-1"><i class="fa-solid fa-arrow-up"></i> +20% Engagement</span>
-                            </div>
-
-                            <div class="col-span-2 sm:col-span-1 p-4 rounded-xl bg-[#032b13] text-white text-center">
-                                <span class="text-[11px] font-mono text-slate-300 block mb-1">Audited ROI Ratio</span>
-                                <span class="text-xl sm:text-2xl font-extrabold text-[#b6f5c7] font-mono" id="calc-roi">4.2x</span>
-                                <span class="text-[10px] text-slate-300 block mt-1">Strategic Multiplier</span>
-                            </div>
+                    <div onclick="selectStep(2)" id="step-card-2" class="dash-card p-6 cursor-pointer transition-all hover:border-[#FF7043] reveal-item">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-[#FFF0EC] text-[#FF7043] flex items-center justify-center font-bold text-base">02</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-[#FF7043]"></i>
                         </div>
+                        <span class="text-[10px] font-mono text-[#FF7043] font-bold block mb-1">Step 2 • Content Engine</span>
+                        <h3 class="text-base font-bold text-[#111315] mb-2">AI Video & Campaigns</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Crafted 15+ AI promotional videos for Zynkly and 30+ visual creatives with social calendars.
+                        </p>
+                    </div>
 
+                    <div onclick="selectStep(3)" id="step-card-3" class="dash-card p-6 cursor-pointer transition-all hover:border-[#2A85FF] reveal-item">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#2A85FF] flex items-center justify-center font-bold text-base">03</span>
+                            <i class="fa-solid fa-calculator text-[#2A85FF]"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-[#2A85FF] font-bold block mb-1">Step 3 • Auditing</span>
+                        <h3 class="text-base font-bold text-[#111315] mb-2">Financial Reconciliations</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Audited 20+ statutory client files and reconciled 50+ Excel entries with CA Davender Goyal.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Terminal Execution Feed -->
+                <div class="dash-card p-6 bg-[#111315] text-white reveal-item">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></span>
+                            <span class="font-mono text-xs text-slate-300 ml-2" id="terminal-step-title">CORE_LOG.STEP_01</span>
+                        </div>
+                        <span class="text-xs font-mono text-[#10B981] font-bold" id="terminal-badge">LIVE TERMINAL FEED</span>
+                    </div>
+
+                    <div id="terminal-content" class="font-mono text-xs space-y-2 text-slate-200">
+                        <!-- Populated dynamically -->
                     </div>
                 </div>
 
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-[#f4f6f4]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal-item">
-                <div>
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md keyvo-mint-tag text-xs font-mono font-extrabold uppercase mb-3">
-                        <span>PORTFOLIO SHOWCASE</span>
+        <!-- GTM Pipeline Section -->
+        <section id="pipeline" class="p-6 lg:p-8 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto space-y-8">
+                
+                <div class="reveal-item">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#065F46] uppercase">PIPELINE DIAGRAM</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111315] mt-2 tracking-tight">
+                        Go-To-Market & Sourcing Pipeline
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500">
+                        Visual roadmap executed during the "Brand the Item" live commercial venture.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 reveal-item">
+                    
+                    <div class="dash-card p-5 dash-card-hover">
+                        <div class="w-10 h-10 rounded-xl bg-[#ECFDF5] text-[#10B981] flex items-center justify-center font-bold text-sm mb-3">
+                            01
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 uppercase font-bold block">Phase 1</span>
+                        <h4 class="text-sm font-bold text-[#111315] mb-1">Vendor Sourcing</h4>
+                        <p class="text-xs text-slate-500">Negotiated terms with 10+ local Rajasthan suppliers.</p>
                     </div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#032b13] tracking-tight">
-                        Featured Projects & Initiatives
+
+                    <div class="dash-card p-5 dash-card-hover">
+                        <div class="w-10 h-10 rounded-xl bg-[#FFF0EC] text-[#FF7043] flex items-center justify-center font-bold text-sm mb-3">
+                            02
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 uppercase font-bold block">Phase 2</span>
+                        <h4 class="text-sm font-bold text-[#111315] mb-1">Quality Audit</h4>
+                        <p class="text-xs text-slate-500">Evaluated unit economics and inventory standards.</p>
+                    </div>
+
+                    <div class="dash-card p-5 dash-card-hover">
+                        <div class="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#2A85FF] flex items-center justify-center font-bold text-sm mb-3">
+                            03
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 uppercase font-bold block">Phase 3</span>
+                        <h4 class="text-sm font-bold text-[#111315] mb-1">Brand Identity</h4>
+                        <p class="text-xs text-slate-500">Formulated product line positioning and packaging.</p>
+                    </div>
+
+                    <div class="dash-card p-5 dash-card-hover">
+                        <div class="w-10 h-10 rounded-xl bg-[#ECFDF5] text-[#10B981] flex items-center justify-center font-bold text-sm mb-3">
+                            04
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 uppercase font-bold block">Phase 4</span>
+                        <h4 class="text-sm font-bold text-[#111315] mb-1">3 Distribution Streams</h4>
+                        <p class="text-xs text-slate-500">Executed multi-channel offline and digital sales.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ROI Simulator Engine Section -->
+        <section id="simulator" class="p-6 lg:p-8 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto space-y-8">
+                
+                <div class="reveal-item">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#FFF0EC] text-[#C2410C] uppercase">ROI ENGINE</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111315] mt-2 tracking-tight">
+                        Interactive Campaign Performance Calculator
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500">
+                        Adjust variables to calculate projected reach, engagement, and ROI multipliers based on Anmol's campaigns.
+                    </p>
+                </div>
+
+                <div class="dash-card p-6 sm:p-8 max-w-3xl mx-auto reveal-item">
+                    <div class="space-y-6">
+                        
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-2">
+                                <span class="text-slate-700 font-semibold">Monthly Campaign Budget</span>
+                                <span class="text-[#10B981] font-bold" id="budget-val">₹25,000</span>
+                            </div>
+                            <input type="range" id="budget-slider" min="5000" max="100000" step="5000" value="25000" 
+                                class="w-full cursor-pointer" oninput="updateSimulator()">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-2">
+                                <span class="text-slate-700 font-semibold">AI Video Assets Produced</span>
+                                <span class="text-[#FF7043] font-bold" id="videos-val">15 Videos</span>
+                            </div>
+                            <input type="range" id="videos-slider" min="5" max="50" step="1" value="15" 
+                                class="w-full cursor-pointer" oninput="updateSimulator()">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-2">
+                                <span class="text-slate-700 font-semibold">Distribution Channels</span>
+                                <span class="text-[#2A85FF] font-bold" id="channels-val">3 Channels</span>
+                            </div>
+                            <input type="range" id="channels-slider" min="1" max="5" step="1" value="3" 
+                                class="w-full cursor-pointer" oninput="updateSimulator()">
+                        </div>
+
+                    </div>
+
+                    <!-- Computed Metrics Display -->
+                    <div class="mt-8 pt-6 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center">
+                            <span class="text-[10px] font-mono text-slate-400 block mb-1">Est. Reach</span>
+                            <span class="text-xl font-extrabold text-[#111315] font-mono" id="calc-reach">62,500</span>
+                            <span class="text-[10px] text-[#10B981] font-bold block mt-1">+25% Reach Boost</span>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center">
+                            <span class="text-[10px] font-mono text-slate-400 block mb-1">Est. Engagement</span>
+                            <span class="text-xl font-extrabold text-[#111315] font-mono" id="calc-engagement">12,500</span>
+                            <span class="text-[10px] text-[#FF7043] font-bold block mt-1">+20% Engagement</span>
+                        </div>
+
+                        <div class="col-span-2 sm:col-span-1 p-4 rounded-xl bg-[#ECFDF5] border border-[#10B981]/30 text-center">
+                            <span class="text-[10px] font-mono text-[#065F46] font-bold block mb-1">ROI Ratio</span>
+                            <span class="text-xl font-extrabold text-[#10B981] font-mono" id="calc-roi">4.2x</span>
+                            <span class="text-[10px] text-[#065F46] block mt-1">Multiplier</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Featured Projects Showcase Section -->
+        <section id="projects" class="p-6 lg:p-8 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto space-y-8">
+                
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal-item">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#065F46] uppercase">PORTFOLIO</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111315] mt-2 tracking-tight">
+                            Featured Projects & Initiatives
+                        </h2>
+                    </div>
+
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap gap-2 text-xs font-mono">
+                        <button onclick="filterProjects('all')" class="project-filter active bg-white text-slate-700 font-bold px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-sm transition-all">All</button>
+                        <button onclick="filterProjects('marketing')" class="project-filter bg-white text-slate-600 px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-sm transition-all">Digital Marketing</button>
+                        <button onclick="filterProjects('brand')" class="project-filter bg-white text-slate-600 px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-sm transition-all">Brand Strategy</button>
+                        <button onclick="filterProjects('community')" class="project-filter bg-white text-slate-600 px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-sm transition-all">Community</button>
+                    </div>
+                </div>
+
+                <!-- Projects Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <div class="project-card brand dash-card p-6 dash-card-hover flex flex-col justify-between reveal-item">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#065F46]">Aug-Sep 2025</span>
+                                <i class="fa-solid fa-box-open text-[#10B981]"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#111315] mb-2">Brand the Item</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                                Live commercial project sourcing products from 10+ Rajasthan suppliers and evaluating sales across 3 distribution streams.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4 text-[10px] font-mono">
+                                <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">10+ Vendors</span>
+                                <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">3 Channels</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-[10px] font-mono text-slate-400">GTM & Sourcing</span>
+                            <button onclick="openProjectModal('brand-the-item')" class="text-xs font-bold text-[#10B981] font-mono">DETAILS <i class="fa-solid fa-arrow-right text-[10px]"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="project-card marketing dash-card p-6 dash-card-hover flex flex-col justify-between reveal-item">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#FFF0EC] text-[#C2410C]">Jun-Jul 2026</span>
+                                <i class="fa-solid fa-video text-[#FF7043]"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#111315] mb-2">Zynkly AI Video Campaigns</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                                Conducted research among 100+ respondents and crafted 15+ AI promo videos for Zynkly (+20% engagement, +25% reach).
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4 text-[10px] font-mono">
+                                <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">100+ Surveyed</span>
+                                <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">15+ AI Videos</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-[10px] font-mono text-slate-400">Zynkly Pvt Ltd</span>
+                            <button onclick="openProjectModal('zynkly-campaign')" class="text-xs font-bold text-[#FF7043] font-mono">DETAILS <i class="fa-solid fa-arrow-right text-[10px]"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="project-card marketing dash-card p-6 dash-card-hover flex flex-col justify-between reveal-item">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#065F46]">Jul-Aug 2023</span>
+                                <i class="fa-solid fa-bullhorn text-[#10B981]"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#111315] mb-2">Digital Marketing Suite</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                                Designed 30+ Canva creatives, 4-week Instagram/Facebook calendars, and keyword research across 50+ SEO clusters.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4 text-[10px] font-mono">
+                                <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">30+ Creatives</span>
+                                <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">50+ SEO Terms</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-[10px] font-mono text-slate-400">Social Media & SEO</span>
+                            <button onclick="openProjectModal('digital-marketing-suite')" class="text-xs font-bold text-[#10B981] font-mono">DETAILS <i class="fa-solid fa-arrow-right text-[10px]"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="project-card community dash-card p-6 dash-card-hover flex flex-col justify-between reveal-item">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#FFF0EC] text-[#C2410C]">Jun-Jul 2023</span>
+                                <i class="fa-solid fa-hand-holding-heart text-[#FF7043]"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#111315] mb-2">GodWish Foundation Social Drive</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                                Managed community drives reaching 500+ residents, organized 5+ tree plantations, and supported 200+ families.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4 text-[10px] font-mono">
+                                <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">500+ Reached</span>
+                                <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">200+ Families</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-[10px] font-mono text-slate-400">Community Outreach</span>
+                            <button onclick="openProjectModal('godwish-project')" class="text-xs font-bold text-[#FF7043] font-mono">DETAILS <i class="fa-solid fa-arrow-right text-[10px]"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Experience & Education Section -->
+        <section id="experience" class="p-6 lg:p-8 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto space-y-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Experience Timeline Column -->
+                    <div class="lg:col-span-7 space-y-6 reveal-item">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#065F46] uppercase">TIMELINE</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111315] mt-2 tracking-tight">
+                                Professional Experience
+                            </h2>
+                        </div>
+
+                        <div class="relative border-l-2 border-[#10B981]/30 pl-6 ml-2 space-y-6">
+                            
+                            <!-- Node 1 -->
+                            <div class="relative">
+                                <div class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#10B981] border-4 border-[#EFEFEF]"></div>
+                                <div class="dash-card p-5">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h3 class="text-base font-bold text-[#111315]">Digital Marketing Intern</h3>
+                                        <span class="text-[10px] font-mono text-[#10B981] font-bold">Jun-Jul 2026</span>
+                                    </div>
+                                    <h4 class="text-xs font-mono text-slate-500 mb-3">Zynkly Private Limited</h4>
+                                    <ul class="space-y-1.5 text-xs text-slate-600 list-disc list-inside">
+                                        <li>Surveyed 100+ respondents for ad campaign targeting.</li>
+                                        <li>Produced 15+ AI promotional videos (+20% engagement).</li>
+                                        <li>Launched 5+ targeted campaigns (+25% reach expansion).</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Node 2 -->
+                            <div class="relative">
+                                <div class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#FF7043] border-4 border-[#EFEFEF]"></div>
+                                <div class="dash-card p-5">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h3 class="text-base font-bold text-[#111315]">Accounts & Operations Trainee</h3>
+                                        <span class="text-[10px] font-mono text-[#FF7043] font-bold">Jun-Jul 2024</span>
+                                    </div>
+                                    <h4 class="text-xs font-mono text-slate-500 mb-3">CA Davender Goyal | Jhunjhunu</h4>
+                                    <ul class="space-y-1.5 text-xs text-slate-600 list-disc list-inside">
+                                        <li>Managed GST documentation for 10+ client accounts.</li>
+                                        <li>Prepped and verified 20+ statutory audit files.</li>
+                                        <li>Performed MS Excel reconciliations across 50+ entries.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Academic Roadmap Column -->
+                    <div class="lg:col-span-5 space-y-6 reveal-item">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#FFF0EC] text-[#C2410C] uppercase">ACADEMICS</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111315] mt-2 tracking-tight">
+                                Education
+                            </h2>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="dash-card p-5">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h3 class="text-sm font-bold text-[#111315]">MBA</h3>
+                                    <span class="text-[10px] font-mono text-[#10B981] font-bold">Since Aug 2025</span>
+                                </div>
+                                <p class="text-xs text-slate-500 font-mono">Lovely Professional University</p>
+                                <p class="text-xs font-extrabold text-[#10B981] font-mono mt-2">CGPA: 7.0 / 10.0</p>
+                            </div>
+
+                            <div class="dash-card p-5">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h3 class="text-sm font-bold text-[#111315]">B.Com</h3>
+                                    <span class="text-[10px] font-mono text-slate-500">2022 - 2025</span>
+                                </div>
+                                <p class="text-xs text-slate-500 font-mono">Lovely Professional University</p>
+                                <p class="text-xs font-extrabold text-[#10B981] font-mono mt-2">CGPA: 7.2 / 10.0</p>
+                            </div>
+
+                            <div class="dash-card p-5">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h3 class="text-sm font-bold text-[#111315]">Intermediate</h3>
+                                    <span class="text-[10px] font-mono text-slate-500">2021 - 2022</span>
+                                </div>
+                                <p class="text-xs text-slate-500 font-mono">The Tagore School, Rajasthan</p>
+                                <p class="text-xs font-extrabold text-[#10B981] font-mono mt-2">Score: 80.0%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills & Certifications Section -->
+        <section id="skills" class="p-6 lg:p-8 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto space-y-8">
+                
+                <div class="reveal-item">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#065F46] uppercase">SKILLS MATRIX</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111315] mt-2 tracking-tight">
+                        Tools, Capabilities & Certifications
                     </h2>
                 </div>
 
-                <!-- Filter Pills -->
-                <div class="flex flex-wrap gap-2 text-xs font-mono">
-                    <button onclick="filterProjects('all')" class="project-filter active bg-[#032b13] text-white font-bold px-4 py-2 rounded-xl transition-all">All</button>
-                    <button onclick="filterProjects('marketing')" class="project-filter keyvo-card text-slate-700 hover:text-black px-4 py-2 rounded-xl transition-all">Digital Marketing</button>
-                    <button onclick="filterProjects('brand')" class="project-filter keyvo-card text-slate-700 hover:text-black px-4 py-2 rounded-xl transition-all">Brand & GTM</button>
-                    <button onclick="filterProjects('community')" class="project-filter keyvo-card text-slate-700 hover:text-black px-4 py-2 rounded-xl transition-all">Community Drive</button>
-                </div>
-            </div>
-
-            <!-- Projects Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                <!-- Project Card 1: Brand the Item -->
-                <div class="project-card brand keyvo-card rounded-2xl p-8 border border-slate-200 keyvo-card-glow flex flex-col justify-between reveal-item">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-md bg-[#b6f5c7] text-[#032b13] text-xs font-mono font-bold">Live Project • Aug-Sep 2025</span>
-                            <i class="fa-solid fa-box-open text-[#032b13] text-xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-[#032b13] mb-3">Brand the Item</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                            Led a live commercial project sourcing products from 10+ local suppliers in Rajasthan and marketing them under a unified branded model. Analyzed sales workflows across 3 distribution channels.
-                        </p>
-                        
-                        <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono">
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">10+ Suppliers</span>
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">3 Retail Channels</span>
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">GTM Strategy</span>
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-xs font-mono text-slate-500">Sourcing & Commercialization</span>
-                        <button onclick="openProjectModal('brand-the-item')" class="text-xs font-bold text-[#032b13] hover:text-[#063d1c] flex items-center gap-1.5 font-mono">
-                            <span>DETAILS</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Project Card 2: Zynkly AI Promotional Campaign -->
-                <div class="project-card marketing keyvo-card rounded-2xl p-8 border border-slate-200 keyvo-card-glow flex flex-col justify-between reveal-item">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-md bg-[#b6f5c7] text-[#032b13] text-xs font-mono font-bold">Internship Project • Jun-Jul 2026</span>
-                            <i class="fa-solid fa-video text-[#032b13] text-xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-[#032b13] mb-3">Zynkly AI Video Campaigns</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                            Conducted field audience research with 100+ respondents to inform brand ad strategies. Produced 15+ AI promotional videos achieving a 20% surge in engagement and expanding campaign reach by 25%.
-                        </p>
-                        
-                        <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono">
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">100+ Respondents</span>
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">15+ AI Videos</span>
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">+25% Reach Boost</span>
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-xs font-mono text-slate-500">Zynkly Private Limited</span>
-                        <button onclick="openProjectModal('zynkly-campaign')" class="text-xs font-bold text-[#032b13] hover:text-[#063d1c] flex items-center gap-1.5 font-mono">
-                            <span>DETAILS</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Project Card 3: Digital Marketing Practice Projects -->
-                <div class="project-card marketing keyvo-card rounded-2xl p-8 border border-slate-200 keyvo-card-glow flex flex-col justify-between reveal-item">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-md bg-[#b6f5c7] text-[#032b13] text-xs font-mono font-bold">Marketing Practice • Jul-Aug 2023</span>
-                            <i class="fa-solid fa-bullhorn text-[#032b13] text-xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-[#032b13] mb-3">Digital Marketing Campaign Suite</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                            Designed 30+ visual creatives on Canva, built 4-week multi-platform social content calendars across Instagram and Facebook, performed key SEO keyword research on 50+ target search terms.
-                        </p>
-                        
-                        <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono">
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">30+ Canva Creatives</span>
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">50+ SEO Keywords</span>
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">+20% Metric Boost</span>
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-xs font-mono text-slate-500">Social Media & Organic SEO</span>
-                        <button onclick="openProjectModal('digital-marketing-suite')" class="text-xs font-bold text-[#032b13] hover:text-[#063d1c] flex items-center gap-1.5 font-mono">
-                            <span>DETAILS</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Project Card 4: Community Development Project -->
-                <div class="project-card community keyvo-card rounded-2xl p-8 border border-slate-200 keyvo-card-glow flex flex-col justify-between reveal-item">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-md bg-[#b6f5c7] text-[#032b13] text-xs font-mono font-bold">Social Drive • Jun-Jul 2023</span>
-                            <i class="fa-solid fa-hand-holding-heart text-[#032b13] text-xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-[#032b13] mb-3">GodWish Foundation Social Drive</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                            Organized community awareness drives reaching 500+ residents in Rajasthan. Coordinated 5+ tree plantation & education programs and distributed essential resources to 200+ families.
-                        </p>
-                        
-                        <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono">
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">500+ Residents Reached</span>
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">200+ Families Supported</span>
-                            <span class="bg-[#f4f6f4] text-slate-800 px-3 py-1 rounded-lg border border-slate-200">5+ Drives</span>
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-xs font-mono text-slate-500">GodWish Welfare Foundation</span>
-                        <button onclick="openProjectModal('godwish-project')" class="text-xs font-bold text-[#032b13] hover:text-[#063d1c] flex items-center gap-1.5 font-mono">
-                            <span>DETAILS</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Experience & Education Timeline Section -->
-    <section id="experience" class="py-20 relative bg-[#eff4f0] border-y border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                
-                <!-- Experience Timeline Column -->
-                <div class="lg:col-span-7 space-y-8 reveal-item">
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md keyvo-mint-tag text-xs font-mono font-extrabold uppercase mb-3">
-                            <i class="fa-solid fa-timeline"></i>
-                            <span>INTERACTIVE EXPERIENCE TIMELINE</span>
-                        </div>
-                        <h2 class="text-3xl font-extrabold text-[#032b13] tracking-tight">
-                            Internships & Professional Roles
-                        </h2>
-                    </div>
-
-                    <!-- Vertical Animated Timeline Container -->
-                    <div class="relative border-l-4 border-[#032b13] pl-6 ml-3 space-y-8">
-                        
-                        <!-- Timeline Node 1: Zynkly -->
-                        <div class="relative group">
-                            <!-- Animated Pulse Node Dot -->
-                            <div class="absolute -left-[33px] top-1.5 w-5 h-5 rounded-full bg-[#032b13] border-4 border-[#eff4f0] animate-timeline-glow"></div>
-                            
-                            <div class="keyvo-card p-6 rounded-2xl border border-slate-200 keyvo-card-glow">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                    <h3 class="text-lg font-bold text-[#032b13]">Digital Marketing Intern</h3>
-                                    <span class="text-xs font-mono text-[#032b13] bg-[#b6f5c7] px-2.5 py-1 rounded-md font-bold">Jun 2026 – Jul 2026</span>
-                                </div>
-                                <h4 class="text-xs font-mono text-slate-500 mb-4">Zynkly Private Limited</h4>
-                                <ul class="space-y-2 text-xs text-slate-600 leading-relaxed list-disc list-inside mb-4">
-                                    <li>Conducted customer research among 100+ respondents to identify audience preferences.</li>
-                                    <li>Created 15+ AI-generated promotional videos, boosting audience retention and engagement by 20%.</li>
-                                    <li>Launched 5+ targeted digital ad campaigns, expanding total brand advertising reach by 25%.</li>
-                                </ul>
-
-                                <!-- Metric Badge Strip -->
-                                <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2">
-                                    <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">+20% Engagement</span>
-                                    <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">+25% Reach Expansion</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Timeline Node 2: CA Davender Goyal -->
-                        <div class="relative group">
-                            <div class="absolute -left-[33px] top-1.5 w-5 h-5 rounded-full bg-[#032b13] border-4 border-[#eff4f0]"></div>
-                            
-                            <div class="keyvo-card p-6 rounded-2xl border border-slate-200 keyvo-card-glow">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                    <h3 class="text-lg font-bold text-[#032b13]">Accounts & Business Operations Trainee</h3>
-                                    <span class="text-xs font-mono text-[#032b13] bg-[#b6f5c7] px-2.5 py-1 rounded-md font-bold">Jun 2024 – Jul 2024</span>
-                                </div>
-                                <h4 class="text-xs font-mono text-slate-500 mb-4">CA Davender Goyal | Jhunjhunu, Rajasthan</h4>
-                                <ul class="space-y-2 text-xs text-slate-600 leading-relaxed list-disc list-inside mb-4">
-                                    <li>Coordinated practical taxation, statutory compliance, and GST documentation across 10+ client accounts.</li>
-                                    <li>Supported financial auditing and record verification, preparing 20+ comprehensive audit files.</li>
-                                    <li>Utilized MS Excel to perform financial analysis and transaction reconciliations for 50+ entries.</li>
-                                </ul>
-
-                                <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2">
-                                    <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">20+ Audit Files</span>
-                                    <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">50+ Excel Entries</span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Education Roadmap Column -->
-                <div class="lg:col-span-5 space-y-8 reveal-item">
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md keyvo-mint-tag text-xs font-mono font-extrabold uppercase mb-3">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                            <span>ACADEMIC ROADMAP</span>
-                        </div>
-                        <h2 class="text-3xl font-extrabold text-[#032b13] tracking-tight">
-                            Education & Honors
-                        </h2>
-                    </div>
-
-                    <div class="space-y-4">
-                        <!-- MBA Card -->
-                        <div class="keyvo-card p-6 rounded-2xl border border-slate-200 keyvo-card-glow">
-                            <div class="flex justify-between items-start mb-2">
-                                <div>
-                                    <h3 class="text-base font-bold text-[#032b13]">Master of Business Administration (MBA)</h3>
-                                    <p class="text-xs text-slate-600 font-mono">Lovely Professional University (LPU), Punjab</p>
-                                </div>
-                                <span class="text-xs font-mono text-[#032b13] bg-[#b6f5c7] px-2 py-1 rounded font-bold">Since Aug 2025</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs font-mono mt-3 pt-3 border-t border-slate-100">
-                                <span class="text-slate-500">CGPA Standing:</span>
-                                <span class="font-extrabold text-[#032b13]">7.0 / 10.0</span>
-                            </div>
-                        </div>
-
-                        <!-- B.Com Card -->
-                        <div class="keyvo-card p-6 rounded-2xl border border-slate-200 keyvo-card-glow">
-                            <div class="flex justify-between items-start mb-2">
-                                <div>
-                                    <h3 class="text-base font-bold text-[#032b13]">Bachelor of Commerce (B.Com)</h3>
-                                    <p class="text-xs text-slate-600 font-mono">Lovely Professional University (LPU), Punjab</p>
-                                </div>
-                                <span class="text-xs font-mono text-slate-600 bg-slate-100 px-2 py-1 rounded border border-slate-200">Aug 2022 – Jun 2025</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs font-mono mt-3 pt-3 border-t border-slate-100">
-                                <span class="text-slate-500">CGPA Standing:</span>
-                                <span class="font-extrabold text-[#032b13]">7.2 / 10.0</span>
-                            </div>
-                        </div>
-
-                        <!-- Intermediate Card -->
-                        <div class="keyvo-card p-6 rounded-2xl border border-slate-200 keyvo-card-glow">
-                            <div class="flex justify-between items-start mb-2">
-                                <div>
-                                    <h3 class="text-base font-bold text-[#032b13]">Intermediate (Senior Secondary)</h3>
-                                    <p class="text-xs text-slate-600 font-mono">The Tagore School, Jhunjhunu, Rajasthan</p>
-                                </div>
-                                <span class="text-xs font-mono text-slate-600 bg-slate-100 px-2 py-1 rounded border border-slate-200">Jul 2021 – May 2022</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs font-mono mt-3 pt-3 border-t border-slate-100">
-                                <span class="text-slate-500">Final Score:</span>
-                                <span class="font-extrabold text-[#032b13]">80.0%</span>
-                            </div>
-                        </div>
-
-                        <!-- Achievements Box -->
-                        <div class="p-5 rounded-2xl bg-[#b6f5c7]/40 border border-[#b6f5c7]">
-                            <h4 class="text-xs font-bold text-[#032b13] uppercase font-mono tracking-wider mb-3">Extracurricular Achievements</h4>
-                            <div class="space-y-2 text-xs text-slate-800">
-                                <div class="flex items-center gap-2">
-                                    <i class="fa-solid fa-comments text-[#032b13]"></i>
-                                    <span>Contestant – "The Event Debate Matters", LPU</span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <i class="fa-solid fa-trophy text-[#032b13]"></i>
-                                    <span>Participant – Inter-National Kickboxing Event, Pune</span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Skills Matrix & Certifications -->
-    <section id="skills" class="py-20 bg-[#f4f6f4]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal-item">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-md keyvo-mint-tag text-xs font-mono font-extrabold uppercase">
-                    <span>SKILL & TOOL MATRIX</span>
-                </div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#032b13] tracking-tight">
-                    Tools, Certifications & Powers
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    Blending digital growth software proficiency with financial auditing and power skills.
-                </p>
-            </div>
-
-            <!-- Skills Progress Visual Bars -->
-            <div class="keyvo-card rounded-2xl p-8 border border-slate-200 mb-12 reveal-item">
-                <h3 class="text-lg font-bold text-[#032b13] mb-6 flex items-center gap-2">
-                    <i class="fa-solid fa-[#032b13] fa-sliders"></i>
-                    <span>Proficiency Matrix & Technical Mastery</span>
-                </h3>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 font-mono text-xs">
-                    <!-- Skill Bar 1 -->
-                    <div>
-                        <div class="flex justify-between mb-1">
-                            <span class="text-slate-700 font-bold">Google SEO & Keyword Research</span>
-                            <span class="text-[#032b13] font-bold">90%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                            <div class="skill-bar-inner h-full bg-[#032b13] rounded-full" data-width="90%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Skill Bar 2 -->
-                    <div>
-                        <div class="flex justify-between mb-1">
-                            <span class="text-slate-700 font-bold">AI Video Prompting & Content Production</span>
-                            <span class="text-[#032b13] font-bold">92%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                            <div class="skill-bar-inner h-full bg-[#032b13] rounded-full" data-width="92%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Skill Bar 3 -->
-                    <div>
-                        <div class="flex justify-between mb-1">
-                            <span class="text-slate-700 font-bold">MS Excel Financial Reconciliations</span>
-                            <span class="text-[#032b13] font-bold">88%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                            <div class="skill-bar-inner h-full bg-[#032b13] rounded-full" data-width="88%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Skill Bar 4 -->
-                    <div>
-                        <div class="flex justify-between mb-1">
-                            <span class="text-slate-700 font-bold">Social Media Marketing & Calendars</span>
-                            <span class="text-[#032b13] font-bold">85%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                            <div class="skill-bar-inner h-full bg-[#032b13] rounded-full" data-width="85%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Skills Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-                
-                <!-- Category 1: Digital Marketing Tools -->
-                <div class="keyvo-card p-8 rounded-2xl border border-slate-200 reveal-item">
-                    <div class="w-10 h-10 rounded-xl bg-[#b6f5c7] text-[#032b13] flex items-center justify-center text-lg mb-6">
-                        <i class="fa-solid fa-laptop-code"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-[#032b13] mb-4">Marketing & Content Tools</h3>
-                    <div class="flex flex-wrap gap-2 text-xs">
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">Google SEO</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">Social Media Marketing</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">Canva Design Suite</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">AI Video Tools</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">Keyword Research Sheets</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">Content Calendars</span>
-                    </div>
-                </div>
-
-                <!-- Category 2: Business & Financial Analysis -->
-                <div class="keyvo-card p-8 rounded-2xl border border-slate-200 reveal-item">
-                    <div class="w-10 h-10 rounded-xl bg-[#b6f5c7] text-[#032b13] flex items-center justify-center text-lg mb-6">
-                        <i class="fa-solid fa-chart-pie"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-[#032b13] mb-4">Operations & Analytics</h3>
-                    <div class="flex flex-wrap gap-2 text-xs">
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">MS Excel (Reconciliations)</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">MS Word & PowerPoint</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">GST Documentation</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">Financial Audit Support</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">GTM Strategy Planning</span>
-                    </div>
-                </div>
-
-                <!-- Category 3: Power Skills -->
-                <div class="keyvo-card p-8 rounded-2xl border border-slate-200 reveal-item">
-                    <div class="w-10 h-10 rounded-xl bg-[#b6f5c7] text-[#032b13] flex items-center justify-center text-lg mb-6">
-                        <i class="fa-solid fa-brain"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-[#032b13] mb-4">Power Skills</h3>
-                    <div class="flex flex-wrap gap-2 text-xs">
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">Analytical Thinking</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">Emotional Intelligence</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">Team Leadership</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">Adaptability</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#f4f6f4] border border-slate-200 text-slate-700 font-mono">Public Speaking</span>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Certified Credentials Grid -->
-            <div class="keyvo-card rounded-2xl p-8 border border-slate-200 reveal-item">
-                <h3 class="text-xl font-bold text-[#032b13] mb-6 flex items-center gap-2">
-                    <i class="fa-solid fa-certificate text-[#032b13]"></i>
-                    <span>Verified Certifications</span>
-                </h3>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs">
-                    <div class="p-4 rounded-xl bg-[#f4f6f4] border border-slate-200 flex items-center gap-3">
-                        <i class="fa-solid fa-award text-[#032b13] text-lg"></i>
+                <!-- Skill Fill Bars Card -->
+                <div class="dash-card p-6 reveal-item">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 font-mono text-xs">
                         <div>
-                            <span class="text-[#032b13] font-bold block">Digital Marketing Course</span>
-                            <span class="text-slate-500">Lernx Certification</span>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-700 font-semibold">Google SEO & Keywords</span>
+                                <span class="text-[#10B981] font-bold">90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                                <div class="skill-bar-inner h-full bg-[#10B981] rounded-full" data-width="90%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-700 font-semibold">AI Video Production</span>
+                                <span class="text-[#FF7043] font-bold">92%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                                <div class="skill-bar-inner h-full bg-[#FF7043] rounded-full" data-width="92%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-700 font-semibold">MS Excel Reconciliations</span>
+                                <span class="text-[#10B981] font-bold">88%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                                <div class="skill-bar-inner h-full bg-[#10B981] rounded-full" data-width="88%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-700 font-semibold">Social Content Calendars</span>
+                                <span class="text-[#FF7043] font-bold">85%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                                <div class="skill-bar-inner h-full bg-[#FF7043] rounded-full" data-width="85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs reveal-item">
+                    <div class="p-4 rounded-xl dash-card flex items-center gap-3">
+                        <i class="fa-solid fa-award text-[#10B981] text-lg"></i>
+                        <div>
+                            <span class="text-[#111315] font-bold block">Digital Marketing</span>
+                            <span class="text-slate-500">Lernx Certified</span>
                         </div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-[#f4f6f4] border border-slate-200 flex items-center gap-3">
-                        <i class="fa-brands fa-linkedin text-[#032b13] text-lg"></i>
+                    <div class="p-4 rounded-xl dash-card flex items-center gap-3">
+                        <i class="fa-brands fa-linkedin text-[#FF7043] text-lg"></i>
                         <div>
-                            <span class="text-[#032b13] font-bold block">Social Media Marketing</span>
+                            <span class="text-[#111315] font-bold block">Social Media Marketing</span>
                             <span class="text-slate-500">LinkedIn Learning</span>
                         </div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-[#f4f6f4] border border-slate-200 flex items-center gap-3">
-                        <i class="fa-solid fa-graduation-cap text-[#032b13] text-lg"></i>
+                    <div class="p-4 rounded-xl dash-card flex items-center gap-3">
+                        <i class="fa-solid fa-globe text-[#2A85FF] text-lg"></i>
                         <div>
-                            <span class="text-[#032b13] font-bold block">Complete Digital Marketing</span>
-                            <span class="text-slate-500">Udemy Certification</span>
-                        </div>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-[#f4f6f4] border border-slate-200 flex items-center gap-3">
-                        <i class="fa-solid fa-book text-[#032b13] text-lg"></i>
-                        <div>
-                            <span class="text-[#032b13] font-bold block">Fundamentals of English</span>
-                            <span class="text-slate-500">Lernx Grammar Mastery</span>
-                        </div>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-[#f4f6f4] border border-slate-200 flex items-center gap-3">
-                        <i class="fa-solid fa-globe text-[#032b13] text-lg"></i>
-                        <div>
-                            <span class="text-[#032b13] font-bold block">Digital Marketing Revolution</span>
+                            <span class="text-[#111315] font-bold block">Digital Marketing Rev</span>
                             <span class="text-slate-500">Coursera Verified</span>
                         </div>
                     </div>
                 </div>
+
             </div>
+        </section>
 
-        </div>
-    </section>
-
-    <!-- Contact / CTA Section -->
-    <section id="contact" class="py-20 relative bg-[#eff4f0] border-t border-slate-200">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="keyvo-card-dark rounded-3xl p-8 sm:p-12 border border-slate-800 text-center relative overflow-hidden reveal-item">
-                
-                <div class="max-w-2xl mx-auto space-y-6 relative z-10">
-                    <span class="text-xs font-mono text-[#032b13] bg-[#b6f5c7] px-3 py-1 rounded-md font-bold uppercase">// CONNECT & COLLABORATE</span>
-                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-                        Ready to Scale Your Growth?
+        <!-- Contact CTA Section -->
+        <section id="contact" class="p-6 lg:p-8">
+            <div class="max-w-4xl mx-auto text-center space-y-6 reveal-item">
+                <div class="dash-card p-8 sm:p-12 rounded-3xl space-y-6">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#065F46] uppercase">// CONNECT & SCALE</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111315] tracking-tight">
+                        Ready to Drive Measurable Growth?
                     </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Looking for a results-oriented Growth Marketer or Business Operations Analyst? Let's discuss how I can deliver measurable impact to your team.
+                    <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+                        Looking for a growth marketer or business operations specialist? Let's connect to discuss how I can deliver quantified results for your organization.
                     </p>
 
-                    <div class="pt-4 flex flex-wrap justify-center items-center gap-4">
-                        <a href="mailto:anmolsihag8@gmail.com" class="bg-[#b6f5c7] hover:bg-[#a3f0b7] text-[#032b13] font-extrabold px-8 py-4 rounded-xl text-xs font-mono shadow-xl transition-all flex items-center gap-2">
+                    <div class="flex flex-wrap justify-center gap-4 pt-2">
+                        <a href="mailto:anmolsihag8@gmail.com" class="bg-[#10B981] hover:bg-[#059669] text-white font-extrabold px-6 py-3.5 rounded-xl text-xs font-mono shadow-pill transition-all flex items-center gap-2">
                             <i class="fa-solid fa-paper-plane"></i>
                             <span>SEND EMAIL DIRECTLY</span>
                         </a>
-                        <a href="https://www.linkedin.com/in/anmol-sihag04" target="_blank" class="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl text-xs font-mono font-semibold border border-white/20 transition-all flex items-center gap-2">
-                            <i class="fa-brands fa-linkedin"></i>
+                        <a href="https://www.linkedin.com/in/anmol-sihag04" target="_blank" class="bg-white hover:bg-slate-50 text-[#111315] px-6 py-3.5 rounded-xl text-xs font-mono font-bold border border-slate-200 transition-all shadow-sm flex items-center gap-2">
+                            <i class="fa-brands fa-linkedin text-[#10B981]"></i>
                             <span>CONNECT ON LINKEDIN</span>
                         </a>
                     </div>
 
-                    <!-- Direct Contact Badges -->
-                    <div class="pt-8 border-t border-white/10 flex flex-wrap justify-center gap-6 text-xs text-slate-300 font-mono">
-                        <div><i class="fa-solid fa-envelope text-[#b6f5c7] mr-2"></i>anmolsihag8@gmail.com</div>
-                        <div><i class="fa-solid fa-phone text-[#b6f5c7] mr-2"></i>+91-8955447232</div>
+                    <div class="pt-6 border-t border-slate-100 flex flex-wrap justify-center gap-6 text-xs text-slate-500 font-mono">
+                        <div><i class="fa-solid fa-envelope text-[#10B981] mr-1.5"></i>anmolsihag8@gmail.com</div>
+                        <div><i class="fa-solid fa-phone text-[#FF7043] mr-1.5"></i>+91-8955447232</div>
                     </div>
                 </div>
 
+                <div class="text-xs font-mono text-slate-400 pt-4">
+                    © 2026 Anmol Sihag • Core 2.0 Light Dashboard UI Kit.
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer class="py-8 bg-[#032b13] border-t border-white/10 text-center text-xs text-slate-300 font-mono">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-                © 2026 Anmol Sihag. Portfolio modeled after Keyvo.com UI color palette & design principles.
-            </div>
-            <div class="flex gap-4">
-                <a href="#overview" class="hover:text-white">Top</a>
-                <a href="https://www.linkedin.com/in/anmol-sihag04" target="_blank" class="hover:text-[#b6f5c7]">LinkedIn</a>
-                <a href="mailto:anmolsihag8@gmail.com" class="hover:text-[#b6f5c7]">Email</a>
-            </div>
-        </div>
-    </footer>
+    </main>
 
-    <!-- Project Details Modal -->
-    <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="keyvo-card max-w-2xl w-full rounded-2xl p-6 sm:p-8 border border-slate-200 relative max-h-[90vh] overflow-y-auto shadow-2xl">
-            <button onclick="closeProjectModal()" class="absolute top-6 right-6 text-slate-500 hover:text-black w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-sm border border-slate-200">
+    <!-- Project Modal Popup -->
+    <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="dash-card max-w-xl w-full p-6 relative bg-white shadow-2xl">
+            <button onclick="closeProjectModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-xs border border-slate-200">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div id="modal-body">
-                <!-- Dynamically filled by JS -->
+                <!-- Dynamically filled -->
             </div>
         </div>
     </div>
 
-    <!-- JavaScript Controller -->
+    <!-- JavaScript Application Controller -->
     <script>
-        // Hero Showcase Tab Switcher
-        function switchHeroTab(tabName) {
-            const growthBtn = document.getElementById('hero-tab-growth');
-            const auditBtn = document.getElementById('hero-tab-audit');
-            const growthContent = document.getElementById('hero-tab-growth-content');
-            const auditContent = document.getElementById('hero-tab-audit-content');
+        let currentChartObj = null;
 
-            if (tabName === 'growth') {
-                growthBtn.classList.add('active', 'bg-[#032b13]', 'text-white');
-                growthBtn.classList.remove('bg-slate-100', 'text-slate-700');
-                
-                auditBtn.classList.remove('active', 'bg-[#032b13]', 'text-white');
-                auditBtn.classList.add('bg-slate-100', 'text-slate-700');
-
-                growthContent.classList.remove('hidden');
-                auditContent.classList.add('hidden');
-            } else {
-                auditBtn.classList.add('active', 'bg-[#032b13]', 'text-white');
-                auditBtn.classList.remove('bg-slate-100', 'text-slate-700');
-                
-                growthBtn.classList.remove('active', 'bg-[#032b13]', 'text-white');
-                growthBtn.classList.add('bg-slate-100', 'text-slate-700');
-
-                auditContent.classList.remove('hidden');
-                growthContent.classList.add('hidden');
-            }
+        // Mobile Sidebar Toggle
+        function toggleMobileSidebar() {
+            const menu = document.getElementById('sidebar-menu');
+            menu.classList.toggle('hidden');
         }
 
-        // Copy Email Function
-        function copyContactInfo() {
-            const email = "anmolsihag8@gmail.com";
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(email).then(() => {
-                    showToast("Email copied to clipboard!");
-                }).catch(() => fallbackCopy(email));
-            } else {
-                fallbackCopy(email);
-            }
-        }
-
-        function fallbackCopy(text) {
-            const el = document.createElement('textarea');
-            el.value = text;
-            document.body.appendChild(el);
-            el.select();
-            document.execCommand('copy');
-            document.body.removeChild(el);
-            showToast("Email copied to clipboard!");
+        // Sidebar Navigation Links Highlight
+        function setActiveNav(element) {
+            document.querySelectorAll('.sidebar-link').forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
         }
 
         // Toast System
-        function showToast(message) {
+        function showToast(title, msg, iconClass = 'fa-check') {
             const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-msg');
-            toastMsg.innerText = message;
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').className = `fa-solid ${iconClass}`;
+
             toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
-            
             setTimeout(() => {
                 toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
             }, 3000);
         }
 
-        // Keyvo Step Selector Logic
+        // Copy Email to Clipboard
+        function copyContactInfo() {
+            const textToCopy = 'anmolsihag8@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('EMAIL_COPIED', 'anmolsihag8@gmail.com copied to clipboard!');
+        }
+
+        // AI Growth Prompt Assistant
+        function executeAiPrompt(query) {
+            const input = (query || "").toLowerCase().trim();
+            const responseContainer = document.getElementById('ai-prompt-response');
+            
+            if (!input) return;
+
+            let answer = "";
+            if (input.includes("skill") || input.includes("tools")) {
+                answer = "⚡ **Anmol's Core Skills**: AI Video Content Generation, Google SEO & Keyword Clustering, MS Excel Financial Reconciliations, Canva Social Creatives, GTM Vendor Sourcing, and GST Tax Compliance.";
+            } else if (input.includes("zynkly") || input.includes("result") || input.includes("reach")) {
+                answer = "📈 **Zynkly Internship Impact**: Produced 15+ AI promotional videos driving a **20% engagement boost** and launching 5+ digital campaigns for a **25% reach expansion** across 100+ surveyed respondents.";
+            } else if (input.includes("audit") || input.includes("financial") || input.includes("excel")) {
+                answer = "📊 **Operations & Auditing**: Prepared **20+ statutory audit files**, performed **50+ MS Excel reconciliations**, and managed GST compliance for **10+ corporate accounts** with CA Davender Goyal.";
+            } else if (input.includes("contact") || input.includes("email") || input.includes("call")) {
+                answer = "✉️ **Direct Contact**: Email at **anmolsihag8@gmail.com** or phone at **+91-8955447232**. Click 'Copy Email' to save!";
+            } else {
+                answer = `🤖 **Core Engine Insight**: Anmol Sihag is an MBA graduate combining **Growth Marketing** (+20% AI video engagement) with **Financial Operations** (20+ audit files, 50+ reconciliations).`;
+            }
+
+            responseContainer.innerHTML = answer.replace(/\*\*(.*?)\*\*/g, '<span class="text-[#10B981] font-bold">$1</span>');
+            responseContainer.classList.remove('hidden');
+        }
+
+        // Terminal Step Logs
         const stepLogs = {
             1: {
-                title: "KEYVO_ENGINE_LOG.STEP_01_SOURCING",
-                badge: "FIELD RESEARCH & SUPPLIER MAPPING",
+                title: "CORE_LOG.STEP_01_RESEARCH",
                 content: `
-                    <p class="text-[#b6f5c7] font-bold mb-1">> Initialized market survey across 100+ respondents in target demographic.</p>
-                    <p class="text-slate-300">> Mapped local supply networks: Negotiated with 10+ suppliers in Rajasthan to construct product supply model.</p>
-                    <p class="text-slate-300">> SEO Matrix: Compiled key search terms across 50+ target query clusters.</p>
-                    <p class="text-[#b6f5c7] font-bold mt-2">[SUCCESS] Established 3 viable retail distribution streams for market launch.</p>
+                    <p class="text-[#10B981] font-bold">> Conducted market research among 100+ target respondents.</p>
+                    <p class="text-slate-300">> Negotiated supply contracts with 10+ Rajasthan local suppliers.</p>
+                    <p class="text-slate-300">> Formulated 50+ target SEO keyword query clusters.</p>
                 `
             },
             2: {
-                title: "KEYVO_ENGINE_LOG.STEP_02_CONTENT_AI",
-                badge: "AI VIDEO CREATION & AD TARGETING",
+                title: "CORE_LOG.STEP_02_CONTENT",
                 content: `
-                    <p class="text-[#b6f5c7] font-bold mb-1">> Deployed 15+ AI promotional videos for Zynkly Pvt. Ltd.</p>
-                    <p class="text-slate-300">> Social Content Calendar: Engineered 4-week structured campaign schedule for Instagram & Facebook.</p>
-                    <p class="text-slate-300">> Visual Production: Produced 30+ visual creatives using Canva.</p>
-                    <p class="text-[#b6f5c7] font-bold mt-2">[METRIC LIFT] Boosted organic video engagement by 20% and digital reach by 25%.</p>
+                    <p class="text-[#FF7043] font-bold">> Scripted & rendered 15+ AI promotional videos for Zynkly Pvt Ltd.</p>
+                    <p class="text-slate-300">> Built 4-week Instagram/Facebook content calendars.</p>
+                    <p class="text-[#10B981] font-bold">> [RESULT] Boosted organic engagement by 20% and reach by 25%.</p>
                 `
             },
             3: {
-                title: "KEYVO_ENGINE_LOG.STEP_03_AUDIT_FINANCIALS",
-                badge: "FINANCIAL RECONCILIATION & TAXATION",
+                title: "CORE_LOG.STEP_03_AUDIT",
                 content: `
-                    <p class="text-[#b6f5c7] font-bold mb-1">> Partnered with CA Davender Goyal for statutory compliance & GST documentation.</p>
-                    <p class="text-slate-300">> Statutory File Audit: Prepared and verified 20+ statutory audit client files.</p>
-                    <p class="text-slate-300">> MS Excel Engine: Completed monthly transaction reconciliations for 50+ financial entries.</p>
-                    <p class="text-[#b6f5c7] font-bold mt-2">[AUDIT CLEAR] Verified 10+ client corporate accounts for statutory compliance.</p>
+                    <p class="text-[#10B981] font-bold">> Managed GST documentation for 10+ client corporate accounts.</p>
+                    <p class="text-slate-300">> Verified records and prepped 20+ statutory audit files.</p>
+                    <p class="text-slate-300">> Completed MS Excel reconciliations for 50+ transaction entries.</p>
                 `
             }
         };
 
         function selectStep(stepNum) {
-            for (let i = 1; i <= 3; i++) {
-                const card = document.getElementById(`step-card-${i}`);
-                if (card) card.classList.remove('active');
-            }
-            
-            const activeCard = document.getElementById(`step-card-${stepNum}`);
-            if (activeCard) activeCard.classList.add('active');
-
-            const logData = stepLogs[stepNum];
-            document.getElementById('terminal-step-title').innerText = logData.title;
-            document.getElementById('terminal-badge').innerText = logData.badge;
-            document.getElementById('terminal-content').innerHTML = logData.content;
+            const data = stepLogs[stepNum];
+            document.getElementById('terminal-step-title').textContent = data.title;
+            document.getElementById('terminal-content').innerHTML = data.content;
         }
 
-        selectStep(1);
-
-        // Interactive ROI Calculator
+        // ROI Calculator Simulator
         function updateSimulator() {
             const budget = parseInt(document.getElementById('budget-slider').value);
             const videos = parseInt(document.getElementById('videos-slider').value);
             const channels = parseInt(document.getElementById('channels-slider').value);
 
-            document.getElementById('budget-val').innerText = `₹${budget.toLocaleString('en-IN')}`;
-            document.getElementById('videos-val').innerText = `${videos} Videos`;
-            document.getElementById('channels-val').innerText = `${channels} Channel${channels > 1 ? 's' : ''}`;
+            document.getElementById('budget-val').textContent = `₹${budget.toLocaleString('en-IN')}`;
+            document.getElementById('videos-val').textContent = `${videos} Videos`;
+            document.getElementById('channels-val').textContent = `${channels} Channels`;
 
-            const reach = Math.round((budget * 2.1) + (videos * 800) + (channels * 1200));
-            const engagement = Math.round(reach * (0.18 + (videos * 0.002)));
-            const roi = (3.0 + (videos * 0.06) + (channels * 0.15)).toFixed(1);
+            const estReach = Math.round((budget / 10) * (1 + (videos * 0.05)) * (1 + (channels * 0.15)));
+            const estEngagement = Math.round(estReach * 0.20);
+            const roiVal = (3.2 + (videos * 0.06) + (channels * 0.1)).toFixed(1);
 
-            document.getElementById('calc-reach').innerText = reach.toLocaleString('en-IN');
-            document.getElementById('calc-engagement').innerText = engagement.toLocaleString('en-IN');
-            document.getElementById('calc-roi').innerText = `${roi}x`;
+            document.getElementById('calc-reach').textContent = estReach.toLocaleString('en-IN');
+            document.getElementById('calc-engagement').textContent = estEngagement.toLocaleString('en-IN');
+            document.getElementById('calc-roi').textContent = `${roiVal}x`;
         }
 
-        // Chart.js Visualization Logic
-        let currentChartObj = null;
-
+        // Chart Datasets Configuration (Light Dashboard Theme)
         const chartDatasets = {
             growth: {
                 title: "ZYNKLY_CAMPAIGN_TRAJECTORY.DAT",
-                footnote: "<i class='fa-solid fa-circle-info text-[#032b13] mr-1'></i> Showing 4-week AI promotional video engagement & reach surge.",
                 type: 'bar',
                 data: {
                     labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4 (Peak)'],
                     datasets: [
                         {
-                            label: 'Brand Reach Expansion (+25%)',
+                            label: 'Reach Expansion (+25%)',
                             data: [12000, 18500, 24000, 32500],
-                            backgroundColor: '#032b13',
-                            borderRadius: 8
+                            backgroundColor: '#10B981',
+                            borderRadius: 6
                         },
                         {
-                            label: 'Targeted Engagement Lift (+20%)',
+                            label: 'Engagement Lift (+20%)',
                             data: [2500, 4200, 6800, 9500],
-                            backgroundColor: '#b6f5c7',
-                            borderColor: '#032b13',
-                            borderWidth: 1.5,
-                            borderRadius: 8
+                            backgroundColor: '#FF7043',
+                            borderRadius: 6
                         }
                     ]
                 }
             },
             sourcing: {
-                title: "BRAND_THE_ITEM_SUPPLIER_DISTRIBUTION.DAT",
-                footnote: "<i class='fa-solid fa-circle-info text-[#032b13] mr-1'></i> Allocation across 10+ local vendors and 3 distribution streams.",
+                title: "BRAND_THE_ITEM_SUPPLIERS.DAT",
                 type: 'doughnut',
                 data: {
-                    labels: ['Local Suppliers (Rajasthan)', 'Offline Retail Outlets', 'E-commerce & Direct Channels', 'Inventory Reserves'],
+                    labels: ['Local Suppliers', 'Offline Retail', 'Direct Channels', 'Reserves'],
                     datasets: [{
                         data: [45, 30, 15, 10],
-                        backgroundColor: ['#032b13', '#b6f5c7', '#063d1c', '#cbd5e1'],
-                        borderWidth: 2
+                        backgroundColor: ['#10B981', '#FF7043', '#2A85FF', '#94A3B8'],
+                        borderWidth: 2,
+                        borderColor: '#FFFFFF'
                     }]
                 }
             },
             seo: {
-                title: "SEO_KEYWORD_CLUSTER_DENSITY.DAT",
-                footnote: "<i class='fa-solid fa-circle-info text-[#032b13] mr-1'></i> Distribution across 50+ target organic keyword search intent clusters.",
+                title: "SEO_KEYWORD_DENSITY.DAT",
                 type: 'bar',
                 data: {
-                    labels: ['Informational Query', 'Commercial Intent', 'Brand Search Terms', 'Local Rajasthan Terms', 'Long-tail Keywords'],
+                    labels: ['Informational', 'Commercial', 'Brand Terms', 'Local Rajasthan', 'Long-tail'],
                     datasets: [{
                         label: 'Keywords Targeted',
                         data: [18, 14, 8, 7, 5],
-                        backgroundColor: '#032b13',
-                        borderRadius: 8
+                        backgroundColor: '#10B981',
+                        borderRadius: 6
                     }]
                 }
             }
         };
 
-        function switchChart(chartKey) {
-            const buttons = document.querySelectorAll('.chart-tab-btn');
-            buttons.forEach(btn => {
-                btn.classList.remove('active', 'bg-[#032b13]', 'text-white');
-                btn.classList.add('bg-white', 'text-slate-700');
-            });
-
-            const activeBtn = document.getElementById(`chart-tab-${chartKey}`);
-            if (activeBtn) {
-                activeBtn.classList.add('active', 'bg-[#032b13]', 'text-white');
-                activeBtn.classList.remove('bg-white', 'text-slate-700');
-            }
-
-            const chartConfig = chartDatasets[chartKey];
-            document.getElementById('chart-title-text').innerText = chartConfig.title;
-            document.getElementById('chart-footnote').innerHTML = chartConfig.footnote;
-
-            renderChart(chartConfig.type, chartConfig.data);
-        }
-
         function renderChart(type, data) {
             const ctx = document.getElementById('performanceChart').getContext('2d');
-            if (currentChartObj) {
-                currentChartObj.destroy();
-            }
+            if (currentChartObj) currentChartObj.destroy();
 
             currentChartObj = new Chart(ctx, {
                 type: type,
@@ -1637,111 +1347,46 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    animation: {
-                        duration: 1000,
-                        easing: 'easeOutQuart'
-                    },
                     plugins: {
                         legend: {
                             position: 'bottom',
                             labels: {
-                                font: {
-                                    family: 'Fira Code',
-                                    size: 11
-                                },
-                                color: '#032b13'
+                                font: { family: 'Fira Code', size: 10 },
+                                color: '#475569'
                             }
                         }
                     },
                     scales: type === 'bar' ? {
                         y: {
                             beginAtZero: true,
-                            grid: { color: '#f1f5f9' },
-                            ticks: { font: { family: 'Fira Code', size: 10 } }
+                            grid: { color: '#E2E8F0' },
+                            ticks: { font: { family: 'Fira Code', size: 10 }, color: '#64748B' }
                         },
                         x: {
                             grid: { display: false },
-                            ticks: { font: { family: 'Fira Code', size: 10 } }
+                            ticks: { font: { family: 'Fira Code', size: 10 }, color: '#64748B' }
                         }
                     } : {}
                 }
             });
         }
 
-        // Initialize default chart
-        window.addEventListener('load', () => {
-            switchChart('growth');
-            setupScrollObservers();
-        });
+        function switchChart(chartKey) {
+            document.querySelectorAll('.chart-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`chart-tab-${chartKey}`).classList.add('active');
 
-        // Intersection Observers for Scroll Animations & Number Counters
-        function setupScrollObservers() {
-            // Scroll Reveal Observer
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('revealed');
-                    }
-                });
-            }, { threshold: 0.15 });
+            const chartConfig = chartDatasets[chartKey];
+            document.getElementById('chart-title-text').textContent = chartConfig.title;
 
-            document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
-
-            // Counter Observer
-            const counterObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const counter = entry.target;
-                        const target = parseInt(counter.getAttribute('data-target'));
-                        animateCounter(counter, target);
-                        counterObserver.unobserve(counter);
-                    }
-                });
-            }, { threshold: 0.5 });
-
-            document.querySelectorAll('.counter-number').forEach(el => counterObserver.observe(el));
-
-            // Skill Bar Observer
-            const skillObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const bar = entry.target;
-                        const width = bar.getAttribute('data-width');
-                        bar.style.width = width;
-                        skillObserver.unobserve(bar);
-                    }
-                });
-            }, { threshold: 0.5 });
-
-            document.querySelectorAll('.skill-bar-inner').forEach(bar => skillObserver.observe(bar));
+            renderChart(chartConfig.type, chartConfig.data);
         }
 
-        function animateCounter(element, target) {
-            let current = 0;
-            const increment = Math.ceil(target / 25);
-            const timer = setInterval(() => {
-                current += increment;
-                if (current >= target) {
-                    element.innerText = target;
-                    clearInterval(timer);
-                } else {
-                    element.innerText = current;
-                }
-            }, 40);
-        }
-
-        // Project Filter System
+        // Project Category Filter
         function filterProjects(category) {
+            document.querySelectorAll('.project-filter').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
             const cards = document.querySelectorAll('.project-card');
-            const buttons = document.querySelectorAll('.project-filter');
-
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-[#032b13]', 'text-white', 'font-bold');
-                btn.classList.add('keyvo-card', 'text-slate-700');
-            });
-            event.target.classList.remove('keyvo-card', 'text-slate-700');
-            event.target.classList.add('bg-[#032b13]', 'text-white', 'font-bold');
-
             cards.forEach(card => {
                 if (category === 'all' || card.classList.contains(category)) {
                     card.style.display = 'flex';
@@ -1751,73 +1396,77 @@
             });
         }
 
-        // Modal Handler
-        const projectModalDetails = {
+        // Project Details Modal Data
+        const projectModalData = {
             'brand-the-item': {
-                title: "Brand the Item | Live Product Sourcing",
-                date: "August 2025 – September 2025",
-                category: "Brand Management & Commercialization",
-                description: "A commercial project focused on acquiring consumer items from regional manufacturers and launching a branded line.",
-                highlights: [
-                    "Sourced products directly from 10+ regional suppliers in Rajasthan.",
-                    "Studied distribution channels & sales workflows across 3 retail streams.",
-                    "Coordinated go-to-market (GTM) strategy, product positioning, and pricing."
-                ]
-            },
-            'digital-marketing-suite': {
-                title: "Digital Marketing Strategy Suite",
-                date: "July 2023 – August 2023",
-                category: "Social Media Optimization & SEO",
-                description: "Comprehensive marketing execution project driving organic engagement and content calendaring.",
-                highlights: [
-                    "Designed 30+ visual creatives for Instagram and Facebook on Canva.",
-                    "Built 4-week multi-platform social media content calendars.",
-                    "Executed keyword research across 50+ query clusters using SEO fundamentals.",
-                    "Tracked metrics across 30+ posts to boost engagement by 20%."
-                ]
+                title: "Brand the Item | Live GTM Venture",
+                tag: "GTM & Sourcing Strategy",
+                content: `
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        "Brand the Item" was an intensive live commercial project centered around product sourcing, supplier negotiations, and brand positioning in Rajasthan, India.
+                    </p>
+                    <ul class="space-y-1.5 text-xs text-slate-700 font-mono list-disc list-inside">
+                        <li>Negotiated with <span class="text-[#10B981] font-bold">10+ local suppliers</span>.</li>
+                        <li>Evaluated sales workflows across <span class="text-[#FF7043] font-bold">3 retail distribution channels</span>.</li>
+                        <li>Formulated complete brand identity and GTM strategy.</li>
+                    </ul>
+                `
             },
             'zynkly-campaign': {
-                title: "Zynkly Digital Marketing & AI Video Internship",
-                date: "June 2026 – July 2026",
-                category: "Zynkly Private Limited",
-                description: "Growth internship applying AI content generation and structured field market research.",
-                highlights: [
-                    "Conducted customer research among 100+ respondents.",
-                    "Produced 15+ AI promotional videos yielding 20% higher engagement.",
-                    "Designed 5+ digital ad campaigns expanding reach by 25%."
-                ]
+                title: "Zynkly AI Promotional Campaign",
+                tag: "Zynkly Private Limited",
+                content: `
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Digital marketing internship focused on audience research and AI video ad production to scale brand reach.
+                    </p>
+                    <ul class="space-y-1.5 text-xs text-slate-700 font-mono list-disc list-inside">
+                        <li>Surveyed <span class="text-[#10B981] font-bold">100+ target respondents</span>.</li>
+                        <li>Crafted <span class="text-[#FF7043] font-bold">15+ AI promotional videos</span> (+20% engagement).</li>
+                        <li>Launched 5+ campaigns delivering a <span class="text-[#10B981] font-bold">25% reach expansion</span>.</li>
+                    </ul>
+                `
+            },
+            'digital-marketing-suite': {
+                title: "Digital Marketing Campaign Suite",
+                tag: "SEO & Social Media",
+                content: `
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Practice suite focused on graphic design, multi-platform social calendar scheduling, and SEO optimization.
+                    </p>
+                    <ul class="space-y-1.5 text-xs text-slate-700 font-mono list-disc list-inside">
+                        <li>Designed <span class="text-[#10B981] font-bold">30+ social media graphics</span> on Canva.</li>
+                        <li>Built 4-week Instagram & Facebook content calendars.</li>
+                        <li>Researched 50+ SEO target keyword search clusters.</li>
+                    </ul>
+                `
             },
             'godwish-project': {
-                title: "Community Development Drive",
-                date: "June 2023 – July 2023",
-                category: "GodWish Welfare Foundation, Rajasthan",
-                description: "Social initiative driving environmental and educational awareness across local communities.",
-                highlights: [
-                    "Organized community awareness drives reaching 500+ residents.",
-                    "Coordinated 5+ tree plantation & education programs.",
-                    "Managed distribution of food & essential resources to 200+ families."
-                ]
+                title: "GodWish Welfare Foundation Drive",
+                tag: "Community Outreach",
+                content: `
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Community drive in Rajasthan managing resource distribution and awareness programs.
+                    </p>
+                    <ul class="space-y-1.5 text-xs text-slate-700 font-mono list-disc list-inside">
+                        <li>Engaged <span class="text-[#10B981] font-bold">500+ residents</span> through drives.</li>
+                        <li>Coordinated 5+ tree plantation events.</li>
+                        <li>Supported <span class="text-[#FF7043] font-bold">200+ families</span> with food and supplies.</li>
+                    </ul>
+                `
             }
         };
 
-        function openProjectModal(key) {
-            const data = projectModalDetails[key];
+        function openProjectModal(id) {
+            const data = projectModalData[id];
             if (!data) return;
 
             const modalBody = document.getElementById('modal-body');
             modalBody.innerHTML = `
-                <span class="text-xs font-mono text-[#032b13] bg-[#b6f5c7] px-2.5 py-1 rounded font-bold">${data.category}</span>
-                <h3 class="text-2xl font-bold text-[#032b13] mt-3 mb-1">${data.title}</h3>
-                <p class="text-xs text-slate-500 font-mono mb-4">${data.date}</p>
-                <p class="text-sm text-slate-600 leading-relaxed mb-6">${data.description}</p>
-                
-                <h4 class="text-xs font-bold text-[#032b13] uppercase font-mono tracking-wider mb-3">Key Outcomes & Deliverables:</h4>
-                <ul class="space-y-2 text-xs text-slate-700 mb-6 font-mono">
-                    ${data.highlights.map(h => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-[#032b13] mt-0.5"></i> <span>${h}</span></li>`).join('')}
-                </ul>
-
-                <div class="pt-4 border-t border-slate-200 flex justify-end">
-                    <button onclick="closeProjectModal()" class="bg-[#032b13] text-white font-bold font-mono px-5 py-2 rounded-xl text-xs">Close Modal</button>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#065F46] inline-block mb-3">${data.tag}</span>
+                <h3 class="text-xl font-bold text-[#111315] mb-3">${data.title}</h3>
+                ${data.content}
+                <div class="pt-4 mt-4 border-t border-slate-100 flex justify-end">
+                    <button onclick="closeProjectModal()" class="bg-[#111315] text-white px-4 py-2 rounded-xl text-xs font-mono font-bold">Close Window</button>
                 </div>
             `;
 
@@ -1830,10 +1479,84 @@
             modal.classList.add('opacity-0', 'pointer-events-none');
         }
 
-        // Mobile Nav Drawer Toggle
-        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+        // Initialize DOM animations
+        window.addEventListener('DOMContentLoaded', () => {
+            switchChart('growth');
+            selectStep(1);
+
+            // Scroll progress bar listener
+            window.addEventListener('scroll', () => {
+                const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = (window.scrollY / totalHeight) * 100;
+                document.getElementById('scroll-progress').style.width = `${progress}%`;
+            });
+
+            // Contextual Section Toast Popups on Scroll
+            const sectionToastTriggers = [
+                { id: 'visualizations', title: 'METRICS_ENGINE_LOADED', msg: 'Interactive Chart.js campaign data active.', icon: 'fa-chart-line' },
+                { id: 'simulator', title: 'ROI_CALCULATOR_READY', msg: 'Adjust sliders to simulate campaign performance.', icon: 'fa-sliders' },
+                { id: 'projects', title: 'PORTFOLIO_LOADED', msg: 'Showing 4 verified live marketing & audit projects.', icon: 'fa-folder-open' }
+            ];
+
+            const triggeredSections = new Set();
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const matched = sectionToastTriggers.find(item => item.id === entry.target.id);
+                        if (matched && !triggeredSections.has(matched.id)) {
+                            triggeredSections.add(matched.id);
+                            showToast(matched.title, matched.msg, matched.icon);
+                        }
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            sectionToastTriggers.forEach(item => {
+                const el = document.getElementById(item.id);
+                if (el) sectionObserver.observe(el);
+            });
+
+            // General Scroll Reveal Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+
+                        // Trigger pop-in spring bounce badges
+                        entry.target.querySelectorAll('.pop-in-trigger').forEach(el => el.classList.add('popped'));
+
+                        // Trigger animated sparklines
+                        entry.target.querySelectorAll('.animated-sparkline').forEach(svg => svg.classList.add('drawn'));
+
+                        // Skill fill animation
+                        const skillBars = entry.target.querySelectorAll('.skill-bar-inner');
+                        skillBars.forEach(bar => {
+                            const width = bar.getAttribute('data-width');
+                            if (width) bar.style.width = width;
+                        });
+
+                        // Counter animation
+                        const counters = entry.target.querySelectorAll('.counter-number');
+                        counters.forEach(counter => {
+                            const target = parseInt(counter.getAttribute('data-target'));
+                            let current = 0;
+                            const step = Math.ceil(target / 25);
+                            const timer = setInterval(() => {
+                                current += step;
+                                if (current >= target) {
+                                    counter.textContent = target;
+                                    clearInterval(timer);
+                                } else {
+                                    counter.textContent = current;
+                                }
+                            }, 40);
+                        });
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
         });
     </script>
 </body>
